@@ -272,8 +272,8 @@ def make_fig3_householder_window_and_clifford_parabola():
         ax2.plot(Fs, naive, color=col, lw=1.2, ls="--", alpha=0.65, label=rf"Naive $d^2 F^4 - 1$ ($d={d_val}$)")
 
     # Plot actual CS (d=4, F=(3+i)/4 -> |Tr|^2/16 = 10/16=0.625, ||R||_4^4=6) and CCZ (d=8, F=9/16=0.5625, ||R||_4^4=21)
-    ax2.scatter([0.625], [6.0], s=60, color="#1d4ed8", marker="D", zorder=6, label=r"$\mathrm{CS}$ ($d=4$: $F=\frac{5}{8}, \|R\|_4^4=6$)")
-    ax2.scatter([9.0 / 16.0], [21.0], s=65, color="#dc2626", marker="*", zorder=6, label=r"$\mathrm{CCZ}$ ($d=8$: $F=\frac{9}{16}, \|R\|_4^4=21$)")
+    ax2.scatter([0.625], [6.0], s=60, color="#1d4ed8", marker="D", zorder=6, label=r"$\mathrm{CS}$ ($d=4$: $F=5/8=0.625$, $\|R\|_4^4=6$)")
+    ax2.scatter([9.0 / 16.0], [21.0], s=65, color="#dc2626", marker="*", zorder=6, label=r"$\mathrm{CCZ}$ ($d=8$: $F=9/16=0.5625$, $\|R\|_4^4=21$)")
 
     ax2.set_yscale("log")
     ax2.set_xlim(0.15, 1.02)
