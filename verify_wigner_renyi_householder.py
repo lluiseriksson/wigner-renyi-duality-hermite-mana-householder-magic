@@ -184,7 +184,7 @@ def gross_A_ops_cyc(d: int, m: int, w_step: int) -> list[list[list[list[Fraction
             M = [[cyc_zero(m) for _ in range(d)] for _ in range(d)]
             for x in range(d):
                 y = (2 * p - x) % d
-                exp = (w_step * 2 * q * (x - p)) % m
+                exp = (w_step * 2 * q * (p - x)) % m
                 M[y][x] = cyc_zeta(m, exp)
             A_ops.append(M)
     return A_ops
@@ -290,7 +290,7 @@ def check_c02_grover_4copy_operator_identity() -> dict:
                     for p in range(3):
                         y = ((2 * p - x1) % 3, (2 * p - x2) % 3, (2 * p - x3) % 3, (2 * p - x4) % 3)
                         for q in range(3):
-                            exp = (2 * q * (x1 + x2 + x3 + x4 - 4 * p)) % 3
+                            exp = (2 * q * (4 * p - (x1 + x2 + x3 + x4))) % 3
                             cur = amp.get(y, cyc_zero(m))
                             amp[y] = cyc_add(cur, cyc_zeta(m, exp))
                     s = (inv2 * (x1 + x2 + x3 + x4)) % 3
@@ -367,7 +367,8 @@ def check_c03_pure_state_wigner_weyl_duality_exact() -> dict:
     pure5_ok = cyc_is_zero(cyc_sub(wig4_5_c, chi4_5_c))
     chi4_5 = cyc_reduce_mod_phi(chi4_5_c)
 
-    # (3) d=3 exact mixed state rho = diag(2/3, 1/3, 0): verify strict inequality d^4 sum W_rho^4 < sum |Tr(rho T_b)|^4!
+    # (3) d=3 exact mixed states:
+    # (3a) rho = diag(2/3, 1/3, 0) fails strictly: 17/27 < 11/9
     rho = [[cyc_zero(3) for _ in range(3)] for _ in range(3)]
     rho[0][0] = cyc_scale(f(2, 3), cyc_one(3))
     rho[1][1] = cyc_scale(f(1, 3), cyc_one(3))
@@ -379,19 +380,54 @@ def check_c03_pure_state_wigner_weyl_duality_exact() -> dict:
     for A in A3:
         tr = cyc_as_rational(mat_trace_cyc(mat_mul_cyc(rho, A)))
         wig4_mix += tr ** 4
-    # Exact values for rho = diag(2/3, 1/3, 0):
-    # Tr(rho T_{0,b}) = 2/3 + (1/3) w^b -> b=0: 1; b=1,2: |2+w|^2/9 = 3/9 = 1/3 -> sum |chi|^4 = 1 + 2*(1/9) = 11/9!
-    # Tr(rho A_{p,q}) = rho_{p,p} (since (A_{p,q})_{x,x} = delta_{x,p}) -> p=0: 2/3 (3 times), p=1: 1/3 (3 times), p=2: 0
-    # -> sum Tr(rho A)^4 = 3*(16/81) + 3*(1/81) = 51/81 = 17/27 < 11/9 = 33/27!
-    mix_ok = (chi4_mix == f(11, 9) and wig4_mix == f(17, 27) and wig4_mix < chi4_mix)
+    mix_fail_ok = (chi4_mix == f(11, 9) and wig4_mix == f(17, 27) and wig4_mix < chi4_mix)
+
+    # (3b) Rank-2 Strange complement rho_S^perp = (I_3 - |S><S|) / 2 (purity 1/2)
+    # satisfies exact L4-duality: 33/32 == 33/32!
+    # |S> = (0, 1, -1)/sqrt(2), so |S><S| has (1,1)=(2,2)=1/2, (1,2)=(2,1)=-1/2
+    # Hence rho_S^perp = diag(1/2, 1/4, 1/4) + (1/4)(|1><2| + |2><1|)
+    rho_sp = [[cyc_zero(3) for _ in range(3)] for _ in range(3)]
+    rho_sp[0][0] = cyc_scale(f(1, 2), cyc_one(3))
+    rho_sp[1][1] = cyc_scale(f(1, 4), cyc_one(3))
+    rho_sp[2][2] = cyc_scale(f(1, 4), cyc_one(3))
+    rho_sp[1][2] = cyc_scale(f(1, 4), cyc_one(3))
+    rho_sp[2][1] = cyc_scale(f(1, 4), cyc_one(3))
+    chi4_sp = f(0)
+    for T in ops3:
+        tr = mat_trace_cyc(mat_mul_cyc(rho_sp, T))
+        chi4_sp += cyc_abs2_rat(tr) ** 2
+    wig4_sp = f(0)
+    for A in A3:
+        tr = cyc_as_rational(mat_trace_cyc(mat_mul_cyc(rho_sp, A)))
+        wig4_sp += tr ** 4
+    # Verify exact purity Tr((rho_S^perp)^2) = 1/2 and 33/32 == 33/32
+    tr_sp2 = cyc_as_rational(mat_trace_cyc(mat_mul_cyc(rho_sp, rho_sp)))
+    mix_exact_ok = (tr_sp2 == f(1, 2) and chi4_sp == f(33, 32) and wig4_sp == f(33, 32))
+
+    # (3c) Exact Eq. (3) verification: A_{p,q} == T_{2p,2q} @ Pi for all 9 (p,q) in Z_3^2
+    Pi3 = [[cyc_zero(3) for _ in range(3)] for _ in range(3)]
+    for x in range(3):
+        Pi3[(-x) % 3][x] = cyc_one(3)
+    eq3_ok = True
+    for p in range(3):
+        for q in range(3):
+            A_pq = A3[p * 3 + q]
+            T_2u = ops3[((2 * p) % 3) * 3 + ((2 * q) % 3)]
+            T2uPi = mat_mul_cyc(T_2u, Pi3)
+            for i in range(3):
+                for j in range(3):
+                    if not cyc_is_zero(cyc_sub(A_pq[i][j], T2uPi[i][j])):
+                        eq3_ok = False
+
     return {
         "id": "C03",
-        "name": "Exact pure-state Wigner-Weyl L4 duality (d=3,5 in Q(zeta_d)) & strict mixed-state separation (17/27 < 11/9)",
-        "passed": pure3_ok and pure5_ok and mix_ok,
+        "name": "Exact pure-state L4 duality (d=3,5), Eq.(3) A_u=T_{2u}Pi, mixed failure (17/27<11/9) & mixed exception rho_S^perp (33/32)",
+        "passed": pure3_ok and pure5_ok and mix_fail_ok and mix_exact_ok and eq3_ok,
         "chi4_d3_unnorm": str(chi4_3),
         "chi4_d5_unnorm": str(chi4_5),
         "mixed_d3_wig4": str(wig4_mix),
         "mixed_d3_chi4": str(chi4_mix),
+        "mixed_strange_comp": str(wig4_sp),
     }
 
 

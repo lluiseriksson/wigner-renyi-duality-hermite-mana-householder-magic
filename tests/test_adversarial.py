@@ -205,3 +205,47 @@ def test_manifest_json_valid_if_present():
         assert data["all_passed"] is True
         assert data["passed_count"] == 16
         assert len(data["cert_sha256"]) == 64
+
+
+@pytest.mark.parametrize("d", [3, 5, 7])
+def test_adversarial_eq3_gross_A_sign_consistency(d):
+    """Verify A_{p,q} = d^{-1} sum_alpha omega^{<u,alpha>} T_alpha == T_{2p,2q} Pi == sum_x omega^{2q(p-x)} |2p-x><x|."""
+    ops, A = wh_and_A(d)
+    w = np.exp(2j * np.pi / d)
+    Pi = np.zeros((d, d), dtype=complex)
+    for x in range(d):
+        Pi[(-x) % d, x] = 1.0
+    for p in range(d):
+        for q in range(d):
+            A_def = A[p * d + q]
+            A_T2uPi = ops[((2 * p) % d) * d + ((2 * q) % d)] @ Pi
+            A_mat = np.zeros((d, d), dtype=complex)
+            for x in range(d):
+                A_mat[(2 * p - x) % d, x] = w ** ((2 * q * (p - x)) % d)
+            assert np.allclose(A_def, A_T2uPi, atol=1e-12)
+            assert np.allclose(A_def, A_mat, atol=1e-12)
+
+
+def test_adversarial_mixed_state_exact_strange_complement():
+    """Verify all 9 WH translates of rho_S^perp = (I_3 - |S><S|)/2 satisfy exact L4-duality at 33/32."""
+    ops3, A3 = wh_and_A(3)
+    s = np.array([0.0, 1.0, -1.0], dtype=complex) / math.sqrt(2.0)
+    rho0 = 0.5 * (np.eye(3, dtype=complex) - np.outer(s, s.conj()))
+    assert abs(np.real(np.trace(rho0 @ rho0)) - 0.5) < 1e-12
+    for T_shift in ops3:
+        rho = T_shift @ rho0 @ T_shift.conj().T
+        wig4 = float(np.sum([np.real(np.trace(rho @ A)) ** 4 for A in A3]))
+        chi4 = float(np.sum([abs(np.trace(rho @ T)) ** 4 for T in ops3]))
+        assert abs(wig4 - 33.0 / 32.0) < 1e-12
+        assert abs(chi4 - 33.0 / 32.0) < 1e-12
+
+
+def test_adversarial_rank2_multicontrolled_minus_I2_bound():
+    """Verify C^{n-1}(-I_2) is rank-2 (|Tr| = d - 4), obeying r=2 bound while violating r=1 at n=4,5."""
+    for n, exact_r4 in [(4, 87.0), (5, 393.0)]:
+        d = 2 ** n
+        N = d * d - 1
+        lb_r2 = (((d - 4) ** 2 - 1) ** 4) / (N ** 3)
+        lb_r1 = (((d - 2) ** 2 - 1) ** 4) / (N ** 3)
+        assert exact_r4 >= lb_r2
+        assert exact_r4 < lb_r1

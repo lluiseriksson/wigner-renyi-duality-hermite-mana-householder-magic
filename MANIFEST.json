@@ -17,12 +17,13 @@
     },
     {
       "id": "C03",
-      "name": "Exact pure-state Wigner-Weyl L4 duality (d=3,5 in Q(zeta_d)) & strict mixed-state separation (17/27 < 11/9)",
+      "name": "Exact pure-state L4 duality (d=3,5), Eq.(3) A_u=T_{2u}Pi, mixed failure (17/27<11/9) & mixed exception rho_S^perp (33/32)",
       "passed": true,
       "chi4_d3_unnorm": "11091",
       "chi4_d5_unnorm": "[Fraction(14125, 1), Fraction(0, 1), Fraction(-6885, 1), Fraction(-6885, 1)]",
       "mixed_d3_wig4": "17/27",
-      "mixed_d3_chi4": "11/9"
+      "mixed_d3_chi4": "11/9",
+      "mixed_strange_comp": "33/32"
     },
     {
       "id": "C04",
@@ -130,5 +131,5 @@
       "passed": true
     }
   ],
-  "cert_sha256": "709844bbb0e4deab6382b9914ceb1fc606e26884352795d51fcaa3ec70b2b1c0"
+  "cert_sha256": "f7e1f61e12a49687f5854cc11f5d9771f8617d6ac478063e3980f6a3d30a4e30"
 }
