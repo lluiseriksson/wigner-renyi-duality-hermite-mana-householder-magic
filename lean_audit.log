@@ -1,0 +1,32 @@
+'WignerRenyiHermite.t01_grover_O4_involution' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t02_grover_to_clifford_commutant_sum_zero' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t03_grover_to_clifford_commutant_shifts' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t04_mixed_state_separation_d3' does not depend on any axioms
+'WignerRenyiHermite.t05_mixed_state_exact_rationals' does not depend on any axioms
+'WignerRenyiHermite.t06_wigner_variance_identity' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t07_hermite_quartic_polynomial_identity' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t08_hermite_certificate_nonneg' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t09_hermite_expectation_collapse' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t10_zauner_hermite_closed_form' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t11_strict_sharpening_over_sqrt_d' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t12_prime_uniqueness_qutrit' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t13_qutrit_strange_norrell_classification' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t14_qutrit_5_3_saturation' does not depend on any axioms
+'WignerRenyiHermite.t15_d3_unitary_mana_bracket' does not depend on any axioms
+'WignerRenyiHermite.t16_finite_haar_beating_window' does not depend on any axioms
+'WignerRenyiHermite.t17_householder_2q_superadditive_surplus' does not depend on any axioms
+'WignerRenyiHermite.t18_householder_barrier_ge_3_all_d_ge_7' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t19_odd_haar_strictly_below_3' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t20_pauli_haar_impossibility_d_ge_8' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t21_pauli_haar_below_4' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t22_hesse_householder_perfect_square' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t23_hesse_householder_range' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t24_hesse_phase120_range' depends on axioms: [propext]
+'WignerRenyiHermite.t25_rank_r_trace_factorization' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t26_clifford_parabola_completed_square' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t27_parabola_strict_convexity_identity' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t28_parabola_monotone_above_threshold' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t29_parabola_clifford_saturation' depends on axioms: [propext, Quot.sound]
+'WignerRenyiHermite.t30_d3_holder_hermite_exact_checks' does not depend on any axioms
+'WignerRenyiHermite.t31_d5_d7_state_mana_brackets' does not depend on any axioms
+'WignerRenyiHermite.t32_ccz_cccz_collapse_bounds' does not depend on any axioms

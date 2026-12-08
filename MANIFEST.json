@@ -1,0 +1,134 @@
+{
+  "suite": "wigner-renyi-duality-hermite-mana-householder-magic",
+  "passed_count": 16,
+  "total_count": 16,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "C01",
+      "name": "AST purity (zero floats, zero complex, zero ast.Div)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "C02",
+      "name": "Exact 4-copy Grover identity Q_4 = (1/d) V_{O_4} & O_4 <-> P_4 bijection",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "name": "Exact pure-state Wigner-Weyl L4 duality (d=3,5 in Q(zeta_d)) & strict mixed-state separation (17/27 < 11/9)",
+      "passed": true,
+      "chi4_d3_unnorm": "11091",
+      "chi4_d5_unnorm": "[Fraction(14125, 1), Fraction(0, 1), Fraction(-6885, 1), Fraction(-6885, 1)]",
+      "mixed_d3_wig4": "17/27",
+      "mixed_d3_chi4": "11/9"
+    },
+    {
+      "id": "C04",
+      "name": "Exact unitary Wigner-Weyl L4 duality in Q(zeta_9) & Q(zeta_5): T_3 (4,5), House(T3|+>) (104/81, 185/81), U_3(5) (8,9)",
+      "passed": true,
+      "T3": [
+        "4",
+        "5"
+      ],
+      "House_T3": [
+        "104/81",
+        "185/81"
+      ],
+      "U3_5": [
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Exact Hermite quartic polynomial certificate & E[P(x)] = (aM+1)/(a+M) collapse",
+      "passed": true,
+      "evaluations": 180
+    },
+    {
+      "id": "C06",
+      "name": "Exact d=3 Strange (-1;8,0) & Norrell (+1;6,2) saturation at 5/3 and prime uniqueness p=3",
+      "passed": true,
+      "saturating_odd_primes_le_5000": [
+        3
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Exact integer-squared sharpening (1+(d-1)sqrt(d+1))/d < sqrt(d) (gap = d^2(d-1)^2) & d=3,5,7 rational brackets",
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "name": "Exact rank-1 phase-gate diagonal law R_{U_psi(theta)}(a,a) = 1 - (4sin^2(th/2)/d)(1-|<W_a>|^2)",
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "name": "Exact 2-qubit Householder(|M_* M_*>) in Q(zeta_12): ||R||_4^4=151/81, Xi_16=29/162, surplus 50/29",
+      "passed": true,
+      "l4": "151/81",
+      "xi16": "29/162",
+      "diag4": "55/729"
+    },
+    {
+      "id": "C10",
+      "name": "Exact d=5 Householder(cubic_5) in Q(zeta_5): ||R||_4^4 = 27032/15625 < 352/175 (Haar)",
+      "passed": true,
+      "l4": "27032/15625",
+      "haar5": "352/175"
+    },
+    {
+      "id": "C11",
+      "name": "Exact finite Haar-beating Householder window d in {2,3,4,5} vs unconditional d>=7 barrier",
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "name": "Exact Hesse SIC paradox in Q(zeta_12) & Q(zeta_9): Householder [4,8] (Clifford at Strange!) & Phase(2pi/3) [2,11/4]",
+      "passed": true,
+      "householder": {
+        "0": "8",
+        "pi/6": "40/9",
+        "2pi/9": "4",
+        "pi/3": "40/9"
+      },
+      "phase_2pi3": {
+        "0": "11/4",
+        "pi/6": "2",
+        "2pi/9": "35/16",
+        "pi/3": "11/4"
+      }
+    },
+    {
+      "id": "C13",
+      "name": "Exact Clifford-Fidelity Quartic Parabola identity h(u)-1/N = (N/(N-1))(u-1/N)^2 & strict sharpening",
+      "passed": true,
+      "CnZ_phi_bounds": {
+        "n=3": "16289/2511",
+        "n=4": "3206865/36703",
+        "n=5": "339545201/556479"
+      }
+    },
+    {
+      "id": "C14",
+      "name": "Exact rank-r Grover / C^{n-1}V trace collapse: CCZ LB > 6, CCCZ LB > 87, Xi -> 1 as O(r/d)",
+      "passed": true,
+      "ccz_diag_lb": "4375/729",
+      "cccz_diag_lb": "428415/4913"
+    },
+    {
+      "id": "C15",
+      "name": "Exact Wigner Mana of d=3 Strange/Norrell rank-1 gates: Cliff(8,1), Norrell(40/9,13/9), Phase120(11/4,7/3)",
+      "passed": true
+    },
+    {
+      "id": "C16",
+      "name": "Exact squared Holder-Hermite sandwich verification & Clifford double-saturation in d=3",
+      "passed": true
+    }
+  ],
+  "cert_sha256": "709844bbb0e4deab6382b9914ceb1fc606e26884352795d51fcaa3ec70b2b1c0"
+}

@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\geometry{margin=2.3cm}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Ort}{\mathrm{O}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\Mana}{\mathcal{M}}
+
+\title{\bfseries Exact Wigner--Weyl $\ell^4$-Duality, Universal Hermite--Zauner\\
+Mana Ceilings, Prime Uniqueness of Qutrit Saturation,\\
+and Rank-$1$ Householder Magic Collapse}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, Eriksson Lab\\
+\small \texttt{https://airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two principal operational monotones govern non-stabilizerness (quantum ``magic'') in odd-dimensional quantum systems: Gross--Veitch discrete Wigner mana $\Mana(\ket{\psi}) = \log_2 \sum_{u \in \Z_d^2} |W_{\ket{\psi}}(u)|$ (an $\ell^1$ phase-space negativity) and the $2$-stabilizer R\'enyi entropy $M_2(\ket{\psi}) = -\log_2 \Xi_d(\ket{\psi})$ (an $\ell^4$ Weyl--Heisenberg characteristic norm), together with their unitary gate counterparts $\Mana_{\mathrm{avg}}(U) = \log_2(d^{-2}\|W_U\|_1)$ and $M_2(U) = -\log_2\bigl(d^{-2}(1 + \|R_U\|_4^4)\bigr)$. Although $W_{\ket{\psi}}$ and $\bra{\psi}T_\beta\ket{\psi}$ (and likewise $W_U$ and $R_U$) have completely different entry multisets, we establish an exact fourth-moment duality uniting them and derive four structural consequences.
+
+First, for every odd dimension $d \ge 3$ (prime or composite) and every pure state $\ket{\psi} \in \C^d$, symplectic Parseval duality on the parity-reflection cross-correlation yields the exact identity $d^4 \sum_{u \in \Z_d^2} W_{\ket{\psi}}(u)^4 = \sum_{\beta \in \Z_d^2} |\bra{\psi}T_\beta\ket{\psi}|^4 = d\,\Xi_d(\ket{\psi})$, and for every unitary $U \in \U(d)$ yields $\|W_U\|_4^4 = 1 + \|R_U\|_4^4 = d^2\Xi_{d^2}(U)$, proved both via Choi states and via the exact $4$-copy Grover reflection identity $Q_4 = d^{-2}\sum_u A_u^{\otimes 4} = d^{-1}V_{O_4}$ ($O_4 = \frac{1}{2}J_4 - I_4$). In contrast, the identity fails strictly on mixed states (e.g.\ $\frac{17}{27} < \frac{11}{9}$ at $d=3$), characterizing purity. Second, combining this $\ell^4$-duality with an explicit Hermite quartic polynomial certificate $P(x) - x = \frac{(x-a)^2(M-x)(x+2a+M)}{2a(a+M)^2} \ge 0$ on $[0, M]$ and the Zauner--Welch bound $\Xi_d \ge \frac{2}{d+1}$, we prove a bilateral Mana--R\'enyi sandwich for every odd $d \ge 3$ and every pure state $\ket{\psi} \in \C^d$:
+\[
+  \Xi_d(\ket{\psi})^{-1/2} \;\le\; \sum_{u \in \Z_d^2} |W_{\ket{\psi}}(u)| \;\le\; \sqrt{d}\,\frac{\sqrt{d}\,a_{\mathrm{st}} + 1}{a_{\mathrm{st}} + \sqrt{d}} \;\le\; \frac{1 + (d-1)\sqrt{d+1}}{d} \;<\; \sqrt{d},
+\]
+strictly improving the universal Cauchy--Schwarz ceiling $\sqrt{d}$ in every odd dimension $d \ge 3$. Diophantine sign-sum analysis of equality proves that saturation requires $d+1 = k^2$ to be a perfect square, establishing that \emph{the qutrit prime $p = 3$ is the unique odd prime where saturation can occur}, immediately recovering Veitch et al.'s $\frac{5}{3}$ ceiling in six lines with exactly two possible sign signatures---Strange $(-1; 8, 0)$ and Norrell $(+1; 6, 2)$---while forcing strict inequality for every prime $p \ge 5$. The same Hermite certificate yields the unitary gate-mana sandwich $d(1+\|R_U\|_4^4)^{-1/2} \le d^{-2}\|W_U\|_1 \le d\,\frac{a_g d + 1}{a_g + d} < d$ (e.g.\ $\le 2.901532 < 3$ at $d=3$), both sides doubly saturated by all Cliffords, alongside strict global separation between Mana-maximizing and $M_2$-maximizing gates in $\SU(3)$ and $\SU(5)$. Third, for all rank-$1$ phase gates $U_\psi(\theta) = I + (e^{i\theta}-1)\ket{\psi}\bra{\psi}$ in any dimension $d \ge 2$, we prove the exact diagonal law $R_{U_\psi(\theta)}(\alpha,\alpha) = 1 - \frac{4\sin^2(\theta/2)}{d}(1 - |\bra{\psi}W_\alpha\ket{\psi}|^2)$, implying exponential gate-magic collapse $M_2(U) \le \frac{16r}{\ln 2}d^{-1} + O(d^{-2}) \to 0$ for all rank-$r$ perturbations of the identity (including Grover oracles and $\mathrm{C}^{n-1}V$ gates), an unconditional $d \ge 7$ no-go barrier forbidding any Householder reflection from beating the Weingarten Haar average, a sharp finite Haar-beating window $d \in \{2,3,4,5\}$ exhibited by explicit exact reflections ($\frac{11}{9}$, $\frac{104}{81}$, $\frac{151}{81}$ on the unentangled product state $\ket{M_\star}\otimes\ket{M_\star}$ with $+\log_2(50/29)$-bit superadditivity, and $\frac{27032}{15625}$), and the Hesse SIC paradox where maximally magical qutrit fiducials yield Householder norms $\frac{16}{9}(\cos 3\phi + \frac{1}{2})^2 + 4 \in [4, 8]$ (pure Clifford at the Strange state!). Fourth, we prove the universal Clifford-Fidelity Quartic Parabola $\|R_U\|_4^4 \ge \Phi_{\Cl}(d, F_{\Cl}(U))$ valid across all dimensions $d \ge 2$. All algebraic identities are verified in standalone zero-import Lean~4.36.0 (32 theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}) and an AST-audited zero-float exact-$\Q$ and cyclotomic suite.
+\end{abstract}
+
+\section{Introduction}
+Two structurally distinct quantifiers sit at the center of the resource theory of non-stabilizerness (quantum ``magic'')~\cite{Bravyi2005,Veitch2014,Howard2017}:
+\begin{enumerate}
+  \item \textbf{Discrete Wigner mana (phase-space $\ell^1$-negativity):} In odd Hilbert-space dimension $d \ge 3$, Gross's discrete Wigner function $W_\rho(u) = d^{-1}\Tr(\rho A_u)$ ($u \in \Z_d^2$) is nonnegative on all stabilizer states~\cite{Gross2006}, and the \emph{mana} $\Mana(\rho) \coloneqq \log_2 \sum_{u \in \Z_d^2} |W_\rho(u)|$ is an additive, efficiently computable magic monotone~\cite{Veitch2014,Wang2019,Wang2020PRL}. For a unitary gate $U \in \U(d)$, its discrete Wigner transfer matrix $W_U(u,v) \coloneqq d^{-1}\Tr(A_v U A_u U^\dagger)$ lies in the real special orthogonal group $\SO(d^2)$ with all row and column sums equal to $+1$, motivating the average gate mana $\Mana_{\mathrm{avg}}(U) \coloneqq \log_2(d^{-2}\|W_U\|_1)$ (and channel mana $\Mana_{\max}(U) \coloneqq \log_2 \max_u \sum_v |W_U(u,v)|$~\cite{Wang2019}).
+  \item \textbf{$2$-Stabilizer R\'enyi entropy (characteristic $\ell^4$-norm):} Defined across all dimensions $d \ge 2$ (both $n$-qubit Pauli and $d$-level Weyl--Heisenberg bases) by Leone, Oliviero, and Hamma~\cite{Leone2022,Leone2024}, the pure-state purity and $2$-SRE are $\Xi_d(\ket{\psi}) \coloneqq d^{-1}\sum_{\beta \in V} |\bra{\psi}W_\beta\ket{\psi}|^4$ and $M_2(\ket{\psi}) \coloneqq -\log_2\Xi_d(\ket{\psi})$, while the unitary gate magic is measured via the normalized Choi state $\ket{\Phi_U} = (U \otimes I)\ket{\Phi_d^+}$ as
+  \begin{equation}\label{eq:intro-m2u}
+    \Xi_{d^2}(U) = \frac{1 + \|R_U\|_4^4}{d^2}, \qquad M_2(U) = -\log_2 \Xi_{d^2}(U),
+  \end{equation}
+  where $R_U(\alpha,\beta) = d^{-1}\Tr(U W_\alpha U^\dagger W_\beta^\dagger)$ ($\alpha,\beta \neq 0$) is the $(d^2-1)\times(d^2-1)$ non-identity transfer matrix~\cite{Eriksson2026UnitaryMagic}.
+\end{enumerate}
+
+A priori, $\Mana$ and $M_2$ live in dual bases and different $L^p$ geometries: $\Mana$ is an $\ell^1$-norm of the \emph{real} phase-space distribution $W$, whereas $M_2$ is an $\ell^4$-norm of the \emph{complex} characteristic function $\chi(\beta) = \Tr(\rho W_\beta)$ (or transfer matrix $R_U$). Moreover, for odd $d \ge 3$, the entry multisets $\{|W_U(u,v)|\}$ and $\{|R_U(\alpha,\beta)|\}$ are generically completely different---for instance, at the numerical $\SU(3)$ minimizer of $\|R_U\|_4^4$, $|R_U|$ takes only $6$ distinct moduli whereas $W_U$ takes $19$ distinct real values.
+
+\paragraph{Summary of main results.}
+We uncover an exact fourth-moment bridge between these two worlds and establish four main theorems:
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:wigner-weyl-duality} (Exact Wigner--Weyl $\ell^4$-Duality \& $4$-Copy Grover Identity):} For every odd $d \ge 3$ (prime or composite), every pure state $\ket{\psi} \in \C^d$ satisfies $d^4 \sum_{u \in \Z_d^2} W_{\ket{\psi}}(u)^4 = \sum_{\beta \in \Z_d^2} |\bra{\psi}T_\beta\ket{\psi}|^4 = d\,\Xi_d(\ket{\psi})$, and every unitary $U \in \U(d)$ satisfies $\|W_U\|_4^4 = 1 + \|R_U\|_4^4 = d^2\Xi_{d^2}(U)$. We give two self-contained proofs: a four-line symplectic Parseval proof on the parity-reflection cross-correlation, and a $4$-copy tensor proof identifying Gross's phase-point average $Q_4 = d^{-2}\sum_u A_u^{\otimes 4}$ with the exact Grover reflection operator $d^{-1}V_{O_4}$ ($O_4 = \frac{1}{2}J_4 - I_4 \in \Ort(4, \Z_d)$) via a linear bijection to the Clifford commutant~\cite{Gross2021CMP}. Crucially, the identity fails strictly on mixed states (e.g.\ $\frac{17}{27} < \frac{11}{9}$ for $\rho = \mathrm{diag}(\frac{2}{3}, \frac{1}{3}, 0)$), providing a sharp fourth-moment signature of purity.
+  \item \textbf{Theorems~\ref{thm:state-mana-sandwich}--\ref{thm:unitary-mana-sandwich} \& Corollary~\ref{cor:prime-uniqueness} (Universal Hermite--Zauner Mana Ceilings \& Prime Uniqueness of $p=3$):} Combining Theorem~\ref{thm:wigner-weyl-duality} with a four-line Hermite quartic polynomial certificate $P(x) - x = \frac{(x-a)^2(M-x)(x+2a+M)}{2a(a+M)^2} \ge 0$ on $[0,M]$ yields exact bilateral Mana--R\'enyi sandwiches for both pure states and unitary gates in every odd dimension $d \ge 3$:
+  \begin{gather*}
+    \frac{1}{\sqrt{\Xi_d(\ket{\psi})}} \le \sum_u |W_{\ket{\psi}}(u)| \le \frac{1 + (d-1)\sqrt{d+1}}{d} < \sqrt{d}, \\
+    \frac{d}{\sqrt{1+\|R_U\|_4^4}} \le \frac{\|W_U\|_1}{d^2} \le d\,\frac{a_g d + 1}{a_g + d} < d.
+  \end{gather*}
+  Every stabilizer state and every Clifford gate doubly saturates both sides at $1$. For pure states, the upper bound strictly beats the classical Cauchy--Schwarz ceiling $\sqrt{d}$~\cite{Wang2020PRL} in every odd dimension $d \ge 3$, and Diophantine sign-sum analysis proves that equality requires $d+1 = k^2$ to be a perfect square. Hence \emph{$p = 3$ is the unique odd prime where saturation can occur}, immediately recovering Veitch et al.'s $\frac{5}{3}$ qutrit ceiling~\cite{Veitch2014} with exactly two admissible sign signatures---Strange $(-1; 8, 0)$ and Norrell $(+1; 6, 2)$---while forcing strict inequality for all primes $p \ge 5$. For unitaries, we also demonstrate strict global separation between Mana-maximizing and $M_2$-maximizing gates in $\SU(3)$ and $\SU(5)$.
+  \item \textbf{Theorems~\ref{thm:rank1-collapse} and~\ref{thm:finite-window-hesse} (Rank-$1$ Householder Diagonal Law, Exponential Collapse, Finite Haar-Beating Window $d \in \{2,3,4,5\}$, and Hesse SIC Paradox):} For every $d \ge 2$ and every rank-$1$ phase gate $U_\psi(\theta) = I + (e^{i\theta}-1)\ket{\psi}\bra{\psi}$, we prove the exact diagonal law $R_{U_\psi(\theta)}(\alpha,\alpha) = 1 - \frac{4\sin^2(\theta/2)}{d}(1 - |\bra{\psi}W_\alpha\ket{\psi}|^2)$. Every rank-$r$ perturbation of the identity (including all Grover oracles~\cite{Grover1996} and multi-controlled $\mathrm{C}^{n-1}V$ gates) therefore suffers exponential gate-magic collapse $M_2(U) \le \frac{16r}{\ln 2}d^{-1} + O(d^{-2}) \to 0$, and no Householder reflection $I - 2\ket{\psi}\bra{\psi}$ can ever beat the Weingarten Haar average~\cite{Collins2006,Eriksson2026UnitaryMagic} for any $d \ge 7$. Conversely, across the finite window $d \in \{2,3,4,5\}$, we construct four exact closed-form Householder reflections that beat Haar: $\frac{11}{9}$ ($d=2$), $\frac{104}{81}$ ($d=3$), $\frac{151}{81}$ ($d=4$, where $1 - 4/d = 0$ cancels identically, realized by the \emph{unentangled} product state $\ket{M_\star}\otimes\ket{M_\star}$ with $+\log_2(50/29)$-bit superadditive surplus over all product $2$-qubit gates!), and $\frac{27032}{15625}$ ($d=5$). Meanwhile, along the $1$-parameter Hesse SIC-POVM fiducial family $\ket{\psi_\phi} = \frac{1}{\sqrt{2}}(0, 1, -e^{i\phi})$ in $\C^3$ (all of which have identical maximum state magic $M_2 = 1$ bit), Householder reflections obey $\|R\|_4^4 = \frac{16}{9}(\cos 3\phi + \frac{1}{2})^2 + 4 \in [4, 8]$---becoming a pure zero-magic Clifford gate at the maximally-mana Strange state $\phi = 0$---while $\theta = \frac{2\pi}{3}$ phase gates obey $\frac{19}{8} + \frac{3}{8}\cos 6\phi \in [2, \frac{11}{4}]$.
+  \item \textbf{Theorem~\ref{thm:clifford-parabola} (Universal Clifford-Fidelity Quartic Parabola):} For every $d \ge 2$ and every $U \in \U(d)$ with Clifford gate fidelity $F = F_{\Cl}(U) = \max_{C\in\Cl_d} d^{-2}|\Tr(C^\dagger U)|^2$, we prove a closed-form quartic lower bound $\|R_U\|_4^4 \ge \Phi_{\Cl}(d, F)$ that strictly sharpens the naive Choi-fidelity bound $d^2 F^4 - 1$ and is exact at $F = 1$.
+\end{itemize}
+
+\section{Preliminaries: Weyl--Heisenberg, Gross Wigner, and Pauli Bases}
+Let $\mathcal{H} = \C^d$ with $d \ge 2$.
+\begin{enumerate}
+  \item \textbf{Odd-$d$ Gross Weyl--Heisenberg basis ($d \ge 3$ odd, $V = \Z_d^2$):} Let $\omega_d = e^{2\pi i/d}$, $(X_d\ket{x}) = \ket{x+1 \bmod d}$, $(Z_d\ket{x}) = \omega_d^x \ket{x}$, and let $2^{-1} = \frac{d+1}{2} \in \Z_d$. The Gross displacement operators~\cite{Gross2006} are
+  \begin{equation}\label{eq:gross-T}
+    T_{a,b} \coloneqq \omega_d^{2^{-1} a b} X_d^a Z_d^b, \qquad (a,b) \in \Z_d^2.
+  \end{equation}
+  Because $Z_d X_d = \omega_d X_d Z_d$, they satisfy $T_\alpha^\dagger = T_{-\alpha}$, $T_\alpha T_\beta = \omega_d^{2^{-1}\langle\alpha,\beta\rangle} T_{\alpha+\beta}$, and $T_\alpha T_\beta = \omega_d^{\langle\alpha,\beta\rangle} T_\beta T_\alpha$, where $\langle (a,b),(a',b')\rangle = b a' - a b' \bmod d$ is the canonical symplectic form on $\Z_d^2$. Moreover $\frac{1}{d}\Tr(T_\alpha^\dagger T_\beta) = \delta_{\alpha,\beta}$.
+
+  The \emph{parity operator} $\Pi \coloneqq \sum_{x \in \Z_d} \ket{-x}\bra{x}$ is Hermitian, unitary ($\Pi^2 = I$), and Clifford ($\Pi T_\alpha \Pi = T_{-\alpha}$). The \emph{Gross phase-point operators} are defined for $u = (p,q) \in \Z_d^2$ by
+  \begin{equation}\label{eq:gross-A}
+    A_u \coloneqq \frac{1}{d}\sum_{\alpha \in \Z_d^2} \omega_d^{\langle u, \alpha\rangle} T_\alpha = T_u \Pi T_u^\dagger = T_{2u}\Pi = \sum_{x \in \Z_d} \omega_d^{2q(x-p)} \ket{2p - x}\bra{x}.
+  \end{equation}
+  Each $A_u$ is Hermitian and unitary ($A_u^\dagger = A_u$, $A_u^2 = I$), with $\Tr(A_u) = 1$, $\frac{1}{d}\Tr(A_u A_v) = \delta_{u,v}$, and $\sum_{u \in \Z_d^2} A_u = d\,I$.
+  \item \textbf{$n$-Qubit Pauli basis ($d = 2^n$, $V = \F_2^{2n}$):} $W_\alpha = P_1 \otimes \dots \otimes P_n$ ($P_j \in \{I, X, Y, Z\}$), Hermitian and unitary with $\frac{1}{d}\Tr(W_\alpha W_\beta) = \delta_{\alpha,\beta}$.
+\end{enumerate}
+
+\begin{definition}[Wigner function, mana, and $2$-stabilizer R\'enyi magic]
+For a density matrix $\rho$ on $\C^d$ ($d \ge 3$ odd), its discrete Wigner function and mana~\cite{Gross2006,Veitch2014} are
+\begin{equation}
+  W_\rho(u) \coloneqq \frac{1}{d}\Tr(\rho A_u), \qquad \Mana(\rho) \coloneqq \log_2 \sum_{u \in \Z_d^2} |W_\rho(u)|,
+\end{equation}
+satisfying $\sum_u W_\rho(u) = 1$, $\sum_u W_\rho(u)^2 = d^{-1}\Tr(\rho^2)$, and $|W_\rho(u)| \le d^{-1}$. For a unitary $U \in \U(d)$, its \emph{Wigner transfer matrix} $W_U$ ($d^2 \times d^2$) and \emph{non-identity Weyl--Heisenberg / Pauli transfer matrix} $R_U$ ($(d^2-1)\times(d^2-1)$) have entries
+\begin{equation}
+  W_U(u, v) \coloneqq \frac{1}{d}\Tr(A_v U A_u U^\dagger) \in \R, \qquad
+  R_U(\alpha, \beta) \coloneqq \frac{1}{d}\Tr(U W_\alpha U^\dagger W_\beta^\dagger) \in \C.
+\end{equation}
+For odd $d$, $W_U \in \SO(d^2)$ is real orthogonal with $\sum_v W_U(u,v) = \sum_u W_U(u,v) = 1$, $\|W_U\|_2^2 = d^2$, and $|W_U(u,v)| \le 1$; we define the \emph{average gate mana} $\Mana_{\mathrm{avg}}(U) \coloneqq \log_2(d^{-2}\|W_U\|_1)$. Across all $d \ge 2$, the pure-state and gate stabilizer purities are $\Xi_d(\ket{\psi}) = d^{-1}\sum_{\beta \in V} |\bra{\psi}W_\beta\ket{\psi}|^4$ and $\Xi_{d^2}(U) = d^{-2}(1 + \|R_U\|_4^4)$, with $M_2 = -\log_2\Xi$.
+\end{definition}
+
+\section{Exact Wigner--Weyl \texorpdfstring{$\ell^4$}{L4}-Duality and the \texorpdfstring{$4$}{4}-Copy Grover Identity}
+
+We first prove that despite living in dual bases with distinct entry multisets, the $\ell^4$-norm of the Wigner representation coincides \emph{identically} with the stabilizer purity for all pure states and all unitary gates in every odd dimension, while failing strictly on mixed states.
+
+\begin{theorem}[Universal Wigner--Weyl $\ell^4$-Duality and $4$-Copy Grover Identity]\label{thm:wigner-weyl-duality}
+Let $d \ge 3$ be any odd integer (prime or composite).
+\begin{enumerate}
+  \item[(a)] \textbf{Pure-state $\ell^4$-duality:} For every pure state $\ket{\psi} \in \C^d$,
+  \begin{equation}\label{eq:pure-l4-duality}
+    d^4 \sum_{u \in \Z_d^2} W_{\ket{\psi}}(u)^4 \;=\; \sum_{\beta \in \Z_d^2} \bigl|\bra{\psi} T_\beta \ket{\psi}\bigr|^4 \;=\; d\,\Xi_d(\ket{\psi}).
+  \end{equation}
+  \item[(b)] \textbf{Unitary $\ell^4$-duality and $4$-copy Grover identity:} Define the $4$-copy phase-point average $Q_4 \coloneqq d^{-2}\sum_{u \in \Z_d^2} A_u^{\otimes 4}$ on $(\C^d)^{\otimes 4}$. Then
+  \begin{equation}\label{eq:grover-Q4}
+    Q_4 \;=\; \frac{1}{d}\,V_{O_4}, \qquad V_{O_4}\ket{x_1, x_2, x_3, x_4} = \ket{(O_4 x)_1, (O_4 x)_2, (O_4 x)_3, (O_4 x)_4},
+  \end{equation}
+  where $O_4 = \frac{1}{2}J_4 - I_4 \in \Ort(4, \Z_d)$ is the involutory Grover reflection matrix modulo $d$ ($O_4^2 = I_4 \bmod d$). Consequently, for every unitary gate $U \in \U(d)$,
+  \begin{equation}\label{eq:unitary-l4-duality}
+    \|W_U\|_4^4 \;=\; 1 + \|R_U\|_4^4 \;=\; d^2\,\Xi_{d^2}(U),
+  \end{equation}
+  and the entrywise squared variance of $W_U$ around flatness $d^{-2}$ equals $\|R_U\|_4^4$ identically:
+  \begin{equation}\label{eq:wigner-variance}
+    \sum_{u,v \in \Z_d^2} \left(W_U(u,v)^2 - \frac{1}{d^2}\right)^2 \;=\; \|W_U\|_4^4 - 1 \;=\; \|R_U\|_4^4 \;\ge\; 1.
+  \end{equation}
+  \item[(c)] \textbf{Purity necessity (strict mixed-state failure):} Identity~\eqref{eq:pure-l4-duality} fails strictly for mixed states. Specifically, for $\rho = \mathrm{diag}(\frac{2}{3}, \frac{1}{3}, 0)$ at $d=3$,
+  \[
+    3^4 \sum_{u \in \Z_3^2} W_\rho(u)^4 = \frac{17}{27} \;<\; \frac{11}{9} = \sum_{\beta \in \Z_3^2} \bigl|\Tr(\rho T_\beta)\bigr|^4.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\ket{\widetilde{\psi}} \coloneqq \Pi\ket{\psi}$. Because $d$ is odd, $u \mapsto 2u$ is a bijection on $\Z_d^2$, and by~\eqref{eq:gross-A} we have $d\,W_{\ket{\psi}}(u) = \bra{\psi}A_u\ket{\psi} = \bra{\psi}T_{2u}\Pi\ket{\psi} = \bra{\psi}T_{2u}\ket{\widetilde{\psi}}$. Define $f(\alpha) \coloneqq |\bra{\psi}T_\alpha\ket{\widetilde{\psi}}|^2 = \Tr\bigl(T_\alpha \ket{\widetilde{\psi}}\bra{\widetilde{\psi}} T_\alpha^\dagger \ket{\psi}\bra{\psi}\bigr)$ on $\Z_d^2$. Expanding $\ket{\widetilde{\psi}}\bra{\widetilde{\psi}} = d^{-1}\sum_{\gamma \in \Z_d^2} \bra{\widetilde{\psi}}T_\gamma^\dagger\ket{\widetilde{\psi}}\,T_\gamma$ and using $T_\alpha T_\gamma T_\alpha^\dagger = \omega_d^{\langle\alpha,\gamma\rangle} T_\gamma$, its symplectic Fourier transform at any $\beta \in \Z_d^2$ is
+\begin{align*}
+  \widehat{f}(\beta) &\coloneqq \sum_{\alpha \in \Z_d^2} \omega_d^{\langle\beta,\alpha\rangle} f(\alpha)
+  = \frac{1}{d}\sum_{\alpha,\gamma \in \Z_d^2} \omega_d^{\langle\alpha,\gamma-\beta\rangle} \bra{\widetilde{\psi}}T_\gamma^\dagger\ket{\widetilde{\psi}}\bra{\psi}T_\gamma\ket{\psi} \\
+  &= d\,\bra{\widetilde{\psi}}T_\beta^\dagger\ket{\widetilde{\psi}}\bra{\psi}T_\beta\ket{\psi}
+  = d\,\bra{\psi}(\Pi T_\beta^\dagger \Pi)\ket{\psi}\bra{\psi}T_\beta\ket{\psi}
+  = d\,\bigl(\bra{\psi}T_\beta\ket{\psi}\bigr)^2,
+\end{align*}
+where the last step uses $\Pi T_\beta^\dagger \Pi = \Pi T_{-\beta} \Pi = T_\beta$. Applying Plancherel's identity $d^2 \sum_{\alpha \in \Z_d^2} |f(\alpha)|^2 = \sum_{\beta \in \Z_d^2} |\widehat{f}(\beta)|^2$ immediately gives
+\[
+  d^2 \sum_{u \in \Z_d^2} \bigl(d\,W_{\ket{\psi}}(u)\bigr)^4
+  = d^2 \sum_{\alpha \in \Z_d^2} f(\alpha)^2
+  = \sum_{\beta \in \Z_d^2} \bigl|d\,\bra{\psi}T_\beta\ket{\psi}^2\bigr|^2
+  = d^2 \sum_{\beta \in \Z_d^2} \bigl|\bra{\psi}T_\beta\ket{\psi}\bigr|^4.
+\]
+Dividing by $d^2$ proves~\eqref{eq:pure-l4-duality}.
+
+(b) We give both the Choi derivation and the $4$-copy Grover proof. First, on $\C^d \otimes \C^d$ (odd dimension $D = d^2$), the product Weyl--Heisenberg basis is $\{T_\alpha \otimes T_\beta^T\}_{\alpha,\beta \in \Z_d^2}$, whose phase-point operators are $A_u \otimes A_v^T$ (since $(T_{2v}\Pi)^T = \Pi T_{2v}^T$). For the normalized Choi state $\ket{\Phi_U} = (U \otimes I)\ket{\Phi_d^+}$, we have
+\[
+  W_{\ket{\Phi_U}}(v, u) = \frac{1}{d^2}\bra{\Phi_U}(A_v \otimes A_u^T)\ket{\Phi_U} = \frac{1}{d^3}\Tr(A_v U A_u U^\dagger) = \frac{1}{d^2} W_U(u, v),
+\]
+and $|\bra{\Phi_U}(T_\alpha \otimes T_\beta^T)\ket{\Phi_U}| = |R_{U^\dagger}(\alpha, -\beta)| = |R_U(-\beta, \alpha)|$ (with $(\alpha,\beta)=(0,0)$ contributing $1$ and $(\alpha,0),(0,\beta)$ vanishing). Applying part~(a) on $\Z_d^4$ yields
+\[
+  \|W_U\|_4^4 = d^8 \sum_{u,v} W_{\ket{\Phi_U}}(v,u)^4 = \sum_{\alpha,\beta \in \Z_d^2} \bigl|\bra{\Phi_U}(T_\alpha \otimes T_\beta^T)\ket{\Phi_U}\bigr|^4 = 1 + \|R_U\|_4^4 = d^2\,\Xi_{d^2}(U).
+\]
+Independently, using~\eqref{eq:gross-A} directly in $(\C^d)^{\otimes 4}$,
+\[
+  Q_4 \ket{x_1, x_2, x_3, x_4}
+  = \frac{1}{d^2}\sum_{p,q \in \Z_d} \omega_d^{2q(x_1+x_2+x_3+x_4 - 4p)} \ket{2p-x_1, 2p-x_2, 2p-x_3, 2p-x_4}.
+\]
+Summing over $q \in \Z_d$ enforces $4p \equiv x_1+x_2+x_3+x_4 \pmod d$ (with factor $d$), which uniquely sets $2p \equiv 2^{-1}(x_1+x_2+x_3+x_4) \pmod d$ since $\gcd(2, d) = 1$, hence $2p - x_i \equiv (O_4 x)_i \pmod d$ and $Q_4 = d^{-1}V_{O_4}$. Writing $s_x \coloneqq 2^{-1}\sum_{i=1}^4 x_i$, $z_i \coloneqq (O_4 x)_i = s_x - x_i$ (and similarly $s_y, w_i = (O_4 y)_i$), the linear bijection $(x_1,x_2,x_3,x_4) \mapsto (u_1,u_2,u_3,u_4; a') \coloneqq (z_2, x_4, z_1, x_3; x_1+x_2-s_x)$ satisfies $u_1 - u_2 + u_3 - u_4 = 2s_x - \sum_i x_i \equiv 0 \pmod d$ and $(x_1, z_3, x_2, z_4) = (u_1+a', u_2+a', u_3+a', u_4+a')$, transforming $\|W_U\|_4^4 = \Tr\bigl(U^{\otimes 4} Q_4 (U^\dagger)^{\otimes 4} Q_4\bigr)$ term-by-term into $\Tr\bigl((U\otimes\bar{U})^{\otimes 2} P_4 (U^\dagger\otimes U^T)^{\otimes 2} P_4^\dagger\bigr) = 1 + \|R_U\|_4^4$, where $P_4 = d^{-2}\sum_\alpha (T_\alpha \otimes \bar{T}_\alpha)^{\otimes 2}$ is the $4$-copy Clifford commutant projector~\cite{Gross2021CMP}. Finally, since $\sum_{u,v} W_U(u,v)^2 = d^2$, expanding~\eqref{eq:wigner-variance} gives $\|W_U\|_4^4 - 2\cdot 1 + 1 = \|R_U\|_4^4 \ge 1$ (where $\|R_U\|_4^4 \ge 1$ holds by Cauchy--Schwarz on each unit-$\ell^2$ row of $R_U$).
+
+(c) For $\rho = \mathrm{diag}(\frac{2}{3}, \frac{1}{3}, 0)$ at $d=3$: the diagonal entries of $A_{p,q}$ are $(A_{p,q})_{x,x} = \delta_{x,p}$, so $W_\rho(p,q) = \frac{1}{3}\rho_{p,p}$ equals $\frac{2}{9}$ for $p=0$ ($3$ times), $\frac{1}{9}$ for $p=1$ ($3$ times), and $0$ for $p=2$, giving $3^4 \sum_u W_\rho(u)^4 = 81 \cdot 3\cdot(\frac{16}{6561} + \frac{1}{6561}) = \frac{51}{81} = \frac{17}{27}$. Meanwhile $\Tr(\rho T_{a,b}) = 0$ for $a \neq 0$, $\Tr(\rho T_{0,0}) = 1$, and $|\Tr(\rho T_{0,\pm 1})|^2 = |\frac{2}{3} + \frac{1}{3}\omega_3|^2 = \frac{1}{3}$, giving $\sum_\beta |\Tr(\rho T_\beta)|^4 = 1 + 2(\frac{1}{3})^2 = \frac{11}{9} > \frac{17}{27}$.
+\end{proof}
+
+\section{Universal Hermite--Zauner Mana Ceilings and Prime Uniqueness of \texorpdfstring{$p=3$}{p=3}}
+
+The exact $\ell^4$-duality of Theorem~\ref{thm:wigner-weyl-duality} connects the $\ell^1$ Wigner mana directly to the $\ell^4$ stabilizer purity via a single elementary quartic polynomial.
+
+\begin{lemma}[Hermite Quartic Moment Certificate]\label{lem:hermite-cert}
+Let $M > 1$ and $a \in (0, 1)$. For any probability measure $\mu$ supported on $[0, M]$ with $\E_\mu[X^2] = 1$ and $\E_\mu[(X^2 - 1)^2] \ge \alpha \coloneqq (1 - a^2)(M^2 - 1)$, we have
+\begin{equation}\label{eq:hermite-moment-bound}
+  \E_\mu[X] \;\le\; \frac{a M + 1}{a + M},
+\end{equation}
+with equality if and only if $\mu$ is the unique two-point measure supported on $\{a, M\}$ with weights $\mu(\{a\}) = \frac{M^2 - 1}{M^2 - a^2}$ and $\mu(\{M\}) = \frac{1 - a^2}{M^2 - a^2}$.
+\end{lemma}
+
+\begin{proof}
+Define the even quartic polynomial $P(x) \coloneqq c_0 + c_2 x^2 - c_4 (x^2 - 1)^2$ with
+\[
+  c_0 = \frac{2 a^3 M + a^2 M^2 + 1}{2a(a+M)^2}, \qquad
+  c_2 = \frac{3a^2 + 2aM + M^2 - 2}{2a(a+M)^2}, \qquad
+  c_4 = \frac{1}{2a(a+M)^2} > 0.
+\]
+Direct polynomial expansion gives the exact four-factor identity
+\begin{equation}\label{eq:hermite-identity}
+  P(x) - x \;=\; \frac{(x - a)^2\,(M - x)\,(x + 2a + M)}{2a(a + M)^2} \;\ge\; 0 \qquad \forall x \in [0, M],
+\end{equation}
+with $P(x) = x$ on $[0, M]$ if and only if $x \in \{a, M\}$. Taking expectations under $\mu$, using $\E_\mu[X^2] = 1$, $c_4 > 0$, and $\E_\mu[(X^2 - 1)^2] \ge (1 - a^2)(M^2 - 1)$, yields
+\begin{align*}
+  \E_\mu[X] \;\le\; \E_\mu[P(X)] &\le c_0 + c_2 - c_4 (1 - a^2)(M^2 - 1) \\
+  &= \frac{2a(a + M)(a M + 1)}{2a(a + M)^2} = \frac{a M + 1}{a + M}.
+\end{align*}
+Equality requires both $X \in \{a, M\}$ $\mu$-almost surely and $\E_\mu[X^2] = 1$, which uniquely determines the two-point weights.
+\end{proof}
+
+Applying Lemma~\ref{lem:hermite-cert} together with H\"older's inequality and Theorem~\ref{thm:wigner-weyl-duality} immediately yields our bilateral Mana--R\'enyi sandwich for pure states.
+
+\begin{theorem}[Universal Hermite--Zauner Pure-State Mana Sandwich]\label{thm:state-mana-sandwich}
+Let $d \ge 3$ be any odd integer and $\ket{\psi} \in \C^d$ any pure state with stabilizer purity $\Xi_d = \Xi_d(\ket{\psi}) \in [\frac{2}{d+1}, 1]$. Set $a_{\mathrm{st}} \coloneqq \sqrt{\frac{d(1 - \Xi_d)}{d - 1}} \in [0, \sqrt{\frac{d}{d+1}}]$. Then:
+\begin{equation}\label{eq:state-sandwich}
+  \frac{1}{\sqrt{\Xi_d(\ket{\psi})}} \;\le\; \sum_{u \in \Z_d^2} \bigl|W_{\ket{\psi}}(u)\bigr| \;\le\; \sqrt{d}\,\frac{\sqrt{d}\,a_{\mathrm{st}} + 1}{a_{\mathrm{st}} + \sqrt{d}} \;\le\; \frac{1 + (d - 1)\sqrt{d + 1}}{d} \;<\; \sqrt{d}.
+\end{equation}
+In logarithmic form, $\frac{1}{2}M_2(\ket{\psi}) \le \Mana(\ket{\psi}) \le \log_2\!\bigl(\frac{1 + (d-1)\sqrt{d+1}}{d}\bigr) < \frac{1}{2}\log_2 d$. Both sides of the $\Xi_d$-dependent sandwich are saturated at $1$ if and only if $\ket{\psi}$ is a stabilizer state ($\Xi_d = 1$, $a_{\mathrm{st}} = 0$).
+\end{theorem}
+
+\begin{proof}
+For the lower bound, apply H\"older's inequality to $\|W\|_2^2 = \sum_u |W_u|^{2/3}|W_u|^{4/3} \le \|W\|_1^{2/3}\|W\|_4^{4/3}$. Since $\|W\|_2^2 = d^{-1}$ and $\|W\|_4^4 = d^{-3}\Xi_d$ by Theorem~\ref{thm:wigner-weyl-duality}(a), we obtain $d^{-3} \le \|W\|_1^2 \cdot d^{-3}\Xi_d$, i.e.\ $\|W\|_1 \ge \Xi_d^{-1/2}$.
+
+For the upper bound, define the $d^2$ rescaled values $y_u \coloneqq d^{3/2}|W_{\ket{\psi}}(u)| \in [0, \sqrt{d}]$ and let $\mu$ be their uniform empirical measure on $[0, \sqrt{d}]$ ($M = \sqrt{d}$). Then $\E_\mu[Y] = d^{-1/2}\sum_u |W_u|$, $\E_\mu[Y^2] = d\sum_u W_u^2 = 1$, and by Theorem~\ref{thm:wigner-weyl-duality}(a),
+\[
+  \E_\mu[(Y^2 - 1)^2] = \E_\mu[Y^4] - 1 = d^4 \sum_u W_u^4 - 1 = d\,\Xi_d - 1 = (1 - a_{\mathrm{st}}^2)(d - 1).
+\]
+If $\Xi_d = 1$ ($a_{\mathrm{st}} = 0$), $\ket{\psi}$ is a stabilizer state by Gross's Hudson theorem~\cite{Gross2006} (or directly: $W_u \ge 0$ when $Y \in \{0, \sqrt{d}\}$, giving $\sum |W_u| = 1$, matching both bounds). For $\Xi_d < 1$, we have $a_{\mathrm{st}} \in (0, 1)$, so Lemma~\ref{lem:hermite-cert} with $M = \sqrt{d}$ gives
+\[
+  \sum_{u \in \Z_d^2} |W_{\ket{\psi}}(u)| = \sqrt{d}\,\E_\mu[Y] \;\le\; \sqrt{d}\,\frac{\sqrt{d}\,a_{\mathrm{st}} + 1}{a_{\mathrm{st}} + \sqrt{d}}.
+\]
+Because $a \mapsto \frac{\sqrt{d}\,a + 1}{a + \sqrt{d}}$ is strictly increasing on $[0, \infty)$ (derivative $\frac{d - 1}{(a+\sqrt{d})^2} > 0$) and Welch's / Zauner's bound~\cite{Zauner2011,Renes2004,Eriksson2026GowersMagic} gives $\Xi_d(\ket{\psi}) = d^{-1}(1 + \sum_{\beta \neq 0} |\bra{\psi}T_\beta\ket{\psi}|^4) \ge d^{-1}(1 + \frac{(d-1)^2}{d^2-1}) = \frac{2}{d+1}$, we have $a_{\mathrm{st}} \le \sqrt{\frac{d}{d+1}}$. Substituting $a_{\mathrm{st}} = \sqrt{\frac{d}{d+1}}$ and rationalizing the denominator via $(\sqrt{d+1}+1)(\sqrt{d+1}-1) = d$ gives
+\[
+  \sqrt{d}\,\frac{\sqrt{\frac{d^2}{d+1}} + 1}{\sqrt{\frac{d}{d+1}} + \sqrt{d}}
+  = \frac{d + \sqrt{d+1}}{\sqrt{d+1} + 1}
+  = \frac{(d + \sqrt{d+1})(\sqrt{d+1} - 1)}{d}
+  = \frac{1 + (d - 1)\sqrt{d + 1}}{d}.
+\]
+Finally, strict sharpening over $\sqrt{d}$ is equivalent to $(1 + (d-1)\sqrt{d+1})^2 < d^3$, i.e.\ $2(d-1)\sqrt{d+1} < (d-1)(d+2)$; squaring both positive sides leaves $(d-1)^2(d+2)^2 - 4(d-1)^2(d+1) = d^2(d-1)^2 > 0$ for all $d \ge 2$.
+\end{proof}
+
+The equality condition of Lemma~\ref{lem:hermite-cert} combined with the normalization constraint $\sum_u W_u = 1$ produces an unexpected Diophantine obstruction.
+
+\begin{corollary}[Diophantine Saturation Criterion and Prime Uniqueness of Qutrits]\label{cor:prime-uniqueness}
+For an odd integer $d \ge 3$, a pure state $\ket{\psi} \in \C^d$ attains the universal Hermite--Zauner ceiling $\sum_{u \in \Z_d^2} |W_{\ket{\psi}}(u)| = \frac{1 + (d-1)\sqrt{d+1}}{d}$ if and only if:
+\begin{enumerate}
+  \item[(i)] $\ket{\psi}$ is a Weyl--Heisenberg SIC-POVM fiducial ($\Xi_d(\ket{\psi}) = \frac{2}{d+1}$);
+  \item[(ii)] its Wigner function has exactly one entry of modulus $\frac{1}{d}$ (with sign $s_0 \in \{\pm 1\}$) and $d^2 - 1$ entries of modulus $\frac{1}{d\sqrt{d+1}}$ (with $m_+$ positive and $m_-$ negative signs, $m_+ + m_- = d^2 - 1$); and
+  \item[(iii)] $d + 1 = k^2$ is an even perfect square ($k \ge 2$ even) with $m_+ - m_- = (d - s_0)k$.
+\end{enumerate}
+In particular:
+\begin{itemize}
+  \item \textbf{Unique odd prime saturator:} $p = 3$ is the \emph{only} odd prime for which saturation can occur. At $p = 3$ ($k = 2$), the bound evaluates to $\frac{1 + 2\cdot 2}{3} = \frac{5}{3}$ ($\Mana_{\max}(3) = \log_2(5/3)$), and condition~(iii) admits \emph{exclusively two sign signatures}: $(s_0; m_+, m_-) = (-1; 8, 0)$ (the Strange state $\ket{S} = \frac{1}{\sqrt{2}}(\ket{1}-\ket{2})$) and $(+1; 6, 2)$ (the Norrell state $\ket{N} = \frac{1}{\sqrt{6}}(-\ket{0}+2\ket{1}-\ket{2})$).
+  \item \textbf{Strict inequality for all primes $p \ge 5$:} Every pure state in prime dimension $p \ge 5$ satisfies $\sum_{u \in \Z_p^2} |W_{\ket{\psi}}(u)| < \frac{1 + (p-1)\sqrt{p+1}}{p} < \sqrt{p}$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:state-mana-sandwich} and Lemma~\ref{lem:hermite-cert}, equality holds iff $\Xi_d(\ket{\psi}) = \frac{2}{d+1}$ (condition~(i)) and $y_u = d^{3/2}|W_u| \in \{a_{\mathrm{st}}, \sqrt{d}\}$ with $a_{\mathrm{st}} = \sqrt{\frac{d}{d+1}}$ and weight $\mu(\{\sqrt{d}\}) = \frac{1 - a_{\mathrm{st}}^2}{d - a_{\mathrm{st}}^2} = \frac{1/(d+1)}{d^2/(d+1)} = \frac{1}{d^2}$. Since $\mu$ is uniform over $d^2$ points, exactly $1$ point has $|W_u| = d^{-1}$ and $d^2 - 1$ points have $|W_u| = (d\sqrt{d+1})^{-1}$ (condition~(ii)). Imposing $\sum_u W_u = 1$ gives
+\[
+  \frac{s_0}{d} + \frac{m_+ - m_-}{d\sqrt{d+1}} = 1 \quad \Longleftrightarrow \quad m_+ - m_- = (d - s_0)\sqrt{d+1}.
+\]
+Because $m_+ - m_- \in \Z$ and $d - s_0 \in \{d-1, d+1\}$ is a positive integer, $\sqrt{d+1}$ must be rational, hence an integer $k \ge 2$ with $d + 1 = k^2$ (so $k$ is even since $d$ is odd), proving~(iii). If $d = p$ is an odd prime, then $p = k^2 - 1 = (k-1)(k+1)$ forces $k - 1 = 1$, i.e.\ $k = 2$ and $p = 3$. At $d = 3, k = 2$: $s_0 = -1$ gives $m_+ - m_- = 8$ and $m_+ + m_- = 8$, forcing $(m_+, m_-) = (8, 0)$; $s_0 = +1$ gives $m_+ - m_- = 4$ and $m_+ + m_- = 8$, forcing $(m_+, m_-) = (6, 2)$. Both signatures are realized explicitly by $\ket{S}$ and $\ket{N}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Odd-$d$ pure-state and unitary gate Wigner $\ell^1$-norm ceilings: Hermite--Zauner pure-state ceiling $\frac{1+(d-1)\sqrt{d+1}}{d}$ vs.\ Cauchy--Schwarz $\sqrt{d}$ and numerical maxima ($40$ BFGS restarts), alongside the unitary gate-mana ceiling $d\frac{a_0 d + 1}{a_0 + d}$ ($a_0 = \sqrt{\frac{d^2-2}{d^2-1}}$) vs.\ trivial $d$ and numerical $\SU(d)$ maxima ($100$ Riemannian restarts at $d=3$, $30$ at $d=5$).}
+\label{tab:mana-ceilings}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d$ & $d+1$ sq.? & State $\max \sum|W_u|$ & State Hermite--Zauner & State $\sqrt{d}$ & Gate $\max \frac{\|W_U\|_1}{d^2}$ & Gate Hermite UB & Trivial $d$ \\
+\midrule
+$3$ & Yes ($2^2$) & $\mathbf{5/3 = 1.666667}$ (exact) & $\mathbf{5/3 = 1.666667}$ & $1.732051$ & $2.675220$ & $2.901532$ & $3$ \\
+$5$ & No ($6$) & $2.113354$ & $\frac{1+4\sqrt{6}}{5} \approx 2.159592$ & $2.236068$ & $4.431963$ & $4.929570$ & $5$ \\
+$7$ & No ($8$) & $2.459445$ & $\frac{1+12\sqrt{2}}{7} \approx 2.567223$ & $2.645751$ & --- & $6.944953$ & $7$ \\
+$9$ & No ($10$) & --- & $\frac{1+8\sqrt{10}}{9} \approx 2.922025$ & $3.000000$ & --- & $8.954830$ & $9$ \\
+$15$ & Yes ($4^2$) & --- & $57/15 = 3.800000$ & $3.872983$ & --- & $14.970666$ & $15$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Applying the exact same Hermite certificate to the unitary Wigner transfer matrix $W_U \in \SO(d^2)$ yields a universal unitary gate-mana sandwich that breaks the trivial $\log_2 d$ ceiling by a $\Theta(1/d)$ defect in $d^{-2}\|W_U\|_1$ across every odd dimension.
+
+\begin{theorem}[Universal Unitary Gate-Mana Sandwich and Strict $\log_2 d$ Obstruction]\label{thm:unitary-mana-sandwich}
+Let $d \ge 3$ be any odd integer and $U \in \U(d)$ any unitary gate with $\alpha \coloneqq \|R_U\|_4^4 \in [1, d^2 - 1]$. Setting $a_g \coloneqq \sqrt{1 - \frac{\alpha}{d^2 - 1}} \in \bigl[0, \sqrt{\frac{d^2 - 2}{d^2 - 1}}\bigr]$,
+\begin{equation}\label{eq:unitary-sandwich}
+  \frac{d}{\sqrt{1 + \|R_U\|_4^4}} \;\le\; \frac{\|W_U\|_1}{d^2} \;\le\; d\,\frac{a_g d + 1}{a_g + d} \;\le\; d\,\frac{d\sqrt{\frac{d^2-2}{d^2-1}} + 1}{d + \sqrt{\frac{d^2-2}{d^2-1}}} \;<\; d.
+\end{equation}
+In logarithmic form, $\frac{1}{2}M_2(U) \le \Mana_{\mathrm{avg}}(U) < \log_2 d$ unconditionally for every $U \in \U(d)$, with asymptotic gap $d - d^{-2}\|W_U\|_1 \ge \frac{1}{2d} - O(d^{-2})$. Both bounds in~\eqref{eq:unitary-sandwich} collapse simultaneously to $1$ on every Clifford gate $U \in \Cl_d$ ($\alpha = d^2 - 1$, $a_g = 0$).
+\end{theorem}
+
+\begin{proof}
+For the lower bound, H\"older's inequality $\|W_U\|_2^2 \le \|W_U\|_1^{2/3}\|W_U\|_4^{4/3}$ combined with $\|W_U\|_2^2 = d^2$ and Theorem~\ref{thm:wigner-weyl-duality}(b) ($\|W_U\|_4^4 = 1 + \|R_U\|_4^4$) gives $d^6 \le \|W_U\|_1^2 (1 + \|R_U\|_4^4)$, i.e.\ $d^{-2}\|W_U\|_1 \ge d(1 + \|R_U\|_4^4)^{-1/2}$.
+
+For the upper bound, set $x_{u,v} \coloneqq d\,|W_U(u,v)| \in [0, d]$ over the $d^4$ entries of $W_U$ with uniform empirical measure $\mu$. Then $\E_\mu[X] = d^{-3}\|W_U\|_1$, $\E_\mu[X^2] = d^{-2}\|W_U\|_2^2 = 1$, and by~\eqref{eq:wigner-variance},
+\[
+  \E_\mu[(X^2 - 1)^2] = \E_\mu[X^4] - 1 = \|W_U\|_4^4 - 1 = \|R_U\|_4^4 = \alpha = (1 - a_g^2)(d^2 - 1).
+\]
+If $\alpha = d^2 - 1$ ($a_g = 0$), $W_U$ is a signed permutation matrix (Clifford gate), so $d^{-2}\|W_U\|_1 = 1$, saturating both sides. Otherwise $a_g \in (0, 1)$ and Lemma~\ref{lem:hermite-cert} with $M = d$ gives $d^{-2}\|W_U\|_1 = d\,\E_\mu[X] \le d\,\frac{a_g d + 1}{a_g + d}$. Since $a \mapsto \frac{a d + 1}{a + d}$ is strictly increasing and $\alpha \ge 1$ (Cauchy--Schwarz on $R_U$), substituting $a_g \le a_0 \coloneqq \sqrt{\frac{d^2-2}{d^2-1}} < 1$ yields the universal strict ceiling $< d$. Expanding $a_0 = 1 - \frac{1}{2(d^2-1)} + O(d^{-4})$ gives $d\bigl(1 - \frac{a_0 d + 1}{a_0 + d}\bigr) = \frac{d(d-1)(1 - a_0)}{d + a_0} = \frac{1}{2d} - O(d^{-2})$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_hermite_mana_sandwich_and_prime_uniqueness.png}
+\caption{(a) Exact Hermite--H\"older state corridor in $d=3$ ($\sum |W_u|$ vs.\ $\Xi_3$), showing $1{,}800$ random qutrit states, double saturation at stabilizer states $(1,1)$, and exact saturation of the Hermite--Zauner ceiling at $(\frac{1}{2}, \frac{5}{3})$ by the Strange and Norrell states. (b) Universal odd-$d$ state ceiling $\frac{1+(d-1)\sqrt{d+1}}{d}$ strictly sharpening $\sqrt{d}$, highlighting prime uniqueness at $p=3$ and the next perfect-square composite $d=15$.}
+\label{fig:hermite-mana}
+\end{figure}
+
+\begin{remark}[Strict global separation between gate Mana and $M_2$ on $\SU(3)$ and $\SU(5)$]\label{rem:mana-m2-sep}
+Unlike the single-qubit case where all magic monotones peak together at the Clifford double coset $\Cl_1 U_\star \Cl_1$~\cite{Eriksson2026UnitaryMagic}, Riemannian Cayley optimization on $\SU(3)$ ($100$ restarts) and $\SU(5)$ ($30$ restarts) reveals strict global separation between maximizing $M_2(U)$ and maximizing $\Mana_{\mathrm{avg}}(U)$ (Figure~\ref{fig:unitary-hesse}(a)):
+\begin{itemize}
+  \item On $\SU(3)$, minimizing $\|R_U\|_4^4$ (equivalently $\|W_U\|_4^4$ by Theorem~\ref{thm:wigner-weyl-duality}(b)) converges unanimously to $\|R_U\|_4^4 \approx 1.217393$ ($M_2 \approx 2.021061$ bits) with $d^{-2}\|W_U\|_1 \approx 2.603431$, whereas maximizing $d^{-2}\|W_U\|_1$ converges unanimously to $2.675220$ ($\Mana_{\mathrm{avg}} \approx 1.419658$ bits) at a strictly higher $\|R_U\|_4^4 \approx 1.272971$ ($+4.57\%$).
+  \item On $\SU(5)$, minimizing $\|R_U\|_4^4$ converges to $1.264226$ (notably \emph{higher} than $1.217393$ at $d=3$, underscoring the $\Ad(\SU(d))$ flatness gap of~\cite{Eriksson2026UnitaryMagic}) with $d^{-2}\|W_U\|_1 \approx 4.179914$, whereas maximizing $d^{-2}\|W_U\|_1$ reaches $4.431963$ at $\|R_U\|_4^4 \approx 1.627006$ ($+28.7\%$ separation).
+\end{itemize}
+\end{remark}
+
+\section{Exact Rank-\texorpdfstring{$1$}{1} Householder Magic Theory, Finite Haar-Beating Window, and Hesse SIC Paradox}
+
+Single-state phase gates $U_\psi(\theta) = I + (e^{i\theta}-1)\ket{\psi}\bra{\psi}$---the building blocks of Grover diffusion/oracle operators~\cite{Grover1996} and multi-controlled phase gates $\mathrm{C}^{n-1}Z$---offer a direct laboratory for comparing state magic $M_2(\ket{\psi})$ against gate magic $M_2(U_\psi(\theta))$.
+
+\begin{theorem}[Rank-$1$ Diagonal Law, Exponential Rank-$r$ Collapse, and $d \ge 7$ Haar No-Go]\label{thm:rank1-collapse}
+Let $d \ge 2$ be any dimension (with $n$-qubit Pauli basis when $d=2^n$, or Weyl--Heisenberg basis for any $d \ge 2$).
+\begin{enumerate}
+  \item[(a)] \textbf{Exact rank-$1$ diagonal law:} For every pure state $\ket{\psi} \in \C^d$, every $\theta \in [0, 2\pi)$, and every non-identity basis operator $W_\alpha$ ($\alpha \neq 0$), the gate $U_\psi(\theta) = I + (e^{i\theta}-1)\ket{\psi}\bra{\psi}$ satisfies
+  \begin{equation}\label{eq:rank1-diag}
+    R_{U_\psi(\theta)}(\alpha, \alpha) \;=\; 1 - \frac{4\sin^2(\theta/2)}{d}\Bigl(1 - \bigl|\bra{\psi}W_\alpha\ket{\psi}\bigr|^2\Bigr).
+  \end{equation}
+  In particular, at $d = 4$ and $\theta = \pi$ ($2$-qubit Householder reflections), the constant term $1 - \frac{4}{d}$ vanishes identically, giving $R_{I - 2\ket{\psi}\bra{\psi}}(\alpha, \alpha) = |\bra{\psi}W_\alpha\ket{\psi}|^2$ for all $15$ non-identity Paulis.
+  \item[(b)] \textbf{Exponential gate-magic collapse for rank-$r$ perturbations:} For any unitary $U \in \U(d)$ satisfying $|\Tr(U)| \ge d - 2r$ with $1 \le r < \frac{d-1}{2}$ (which includes every rank-$r$ perturbation of $I_d$, all Grover oracles $r=1$, and all multi-controlled $\mathrm{C}^{n-1}V$ gates $r=1$),
+  \begin{equation}\label{eq:rank-r-collapse}
+    \|R_U\|_4^4 \;\ge\; \frac{\bigl((d - 2r)^2 - 1\bigr)^4}{(d^2 - 1)^3}, \qquad
+    M_2(U) \;\le\; \log_2\!\left(\frac{d^2}{1 + \frac{((d-2r)^2-1)^4}{(d^2-1)^3}}\right) = \frac{16 r}{\ln 2}\cdot\frac{1}{d} + O(d^{-2}) \to 0.
+  \end{equation}
+  For $n$-qubit multi-controlled gates ($d = 2^n$, $r = O(1)$), $M_2(U) = O(2^{-n})$ collapses exponentially to zero regardless of the state magic of $\ket{\psi}$.
+  \item[(c)] \textbf{Unconditional $d \ge 7$ Householder Haar no-go:} For every Householder reflection $U_\psi(\pi) = I - 2\ket{\psi}\bra{\psi}$,~\eqref{eq:rank-r-collapse} with $r=1$ simplifies via $(d-2)^2 - 1 = (d-1)(d-3)$ to
+  \begin{equation}\label{eq:householder-lb}
+    \|R_{U_\psi(\pi)}\|_4^4 \;\ge\; (d^2 - 1)\left(\frac{d - 3}{d + 1}\right)^4.
+  \end{equation}
+  For every odd $d \ge 7$, $(d^2 - 1)\bigl(\frac{d-3}{d+1}\bigr)^4 \ge 3 > 2 + \frac{6}{d^2(d^2-4)} = \E_{U\sim\U(d)}[\|R_U\|_4^4]$, and for every $n \ge 3$ ($d = 2^n \ge 8$), $(d^2 - 1)\bigl(\frac{d-3}{d+1}\bigr)^4 > 4 > 3 + \frac{24}{d^2(d^2-9)} = \E_{U\sim\U(2^n)}[\|R_U\|_4^4]$. Hence \emph{no Householder reflection can ever match or beat the Haar average in any odd dimension $d \ge 7$ or any $n \ge 3$ qubit system}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Write $\zeta \coloneqq e^{i\theta} - 1$, so $\zeta + \bar{\zeta} = -|\zeta|^2 = -4\sin^2(\theta/2)$. Expanding $U_\psi(\theta) W_\alpha U_\psi(\theta)^\dagger W_\alpha^\dagger$ and using $W_\alpha W_\alpha^\dagger = I$ and cyclicity of the trace yields
+\begin{align*}
+  R_{U_\psi(\theta)}(\alpha, \alpha)
+  &= \frac{1}{d}\Tr\!\left((I + \zeta\ket{\psi}\bra{\psi}) W_\alpha (I + \bar{\zeta}\ket{\psi}\bra{\psi}) W_\alpha^\dagger\right) \\
+  &= 1 + \frac{\zeta + \bar{\zeta}}{d}\bra{\psi}W_\alpha W_\alpha^\dagger\ket{\psi} + \frac{|\zeta|^2}{d}\bra{\psi}W_\alpha\ket{\psi}\bra{\psi}W_\alpha^\dagger\ket{\psi} \\
+  &= 1 - \frac{4\sin^2(\theta/2)}{d}\Bigl(1 - \bigl|\bra{\psi}W_\alpha\ket{\psi}\bigr|^2\Bigr).
+\end{align*}
+(b) Since $\{W_\alpha\}_{\alpha \in V}$ is an orthogonal basis of $M_d(\C)$ with $\Tr(W_\alpha^\dagger W_\beta) = d\,\delta_{\alpha,\beta}$, summing $R_U(\alpha,\alpha) = d^{-1}\Tr(U W_\alpha U^\dagger W_\alpha^\dagger)$ over all $\alpha \in V$ yields $1 + \sum_{\alpha \neq 0} R_U(\alpha,\alpha) = |\Tr(U)|^2$ (the swap-operator identity $\sum_{\alpha \in V} W_\alpha \otimes W_\alpha^\dagger = d\,\mathbb{F}$). Thus $\sum_{\alpha \neq 0} |R_U(\alpha,\alpha)| \ge \bigl|\sum_{\alpha \neq 0} R_U(\alpha,\alpha)\bigr| = |\Tr(U)|^2 - 1 \ge (d-2r)^2 - 1 > 0$. Applying Jensen's inequality (H\"older with $p = 4$) to the $N = d^2 - 1$ diagonal entries gives
+\[
+  \|R_U\|_4^4 \;\ge\; \sum_{\alpha \neq 0} |R_U(\alpha,\alpha)|^4 \;\ge\; \frac{1}{N^3}\left(\sum_{\alpha \neq 0} |R_U(\alpha,\alpha)|\right)^4 \;\ge\; \frac{\bigl((d-2r)^2 - 1\bigr)^4}{(d^2 - 1)^3}.
+\]
+Expanding $\bigl((d-2r)^2-1\bigr)^4 / (d^2(d^2-1)^3) = 1 - \frac{16r}{d} + O(d^{-2})$ yields $M_2(U) \le -\log_2(1 - \frac{16r}{d} + O(d^{-2})) = \frac{16r}{\ln 2}d^{-1} + O(d^{-2})$.
+
+(c) For $r = 1$, $\frac{(d-2)^2 - 1}{d^2 - 1} = \frac{(d-1)(d-3)}{(d-1)(d+1)} = \frac{d-3}{d+1}$, giving~\eqref{eq:householder-lb}. Writing $d = t + 7$ ($t \ge 0$), exact polynomial expansion yields
+\[
+  (d^2 - 1)(d - 3)^4 - 3(d + 1)^4 = t^6 + 30t^5 + 365t^4 + 2272t^3 + 7296t^2 + 9728t \ge 0,
+\]
+with equality $3$ at $d = 7$; meanwhile the exact Weingarten odd-$d$ Haar average~\cite{Eriksson2026UnitaryMagic} satisfies $2 + \frac{6}{d^2(d^2-4)} < 3$ since $d^2(d^2-4) \ge 49 \cdot 45 > 6$. Similarly, writing $d = t + 8$ ($t \ge 0$),
+\[
+  (d^2 - 1)(d - 3)^4 - 4(d + 1)^4 = t^6 + 36t^5 + 529t^4 + 4016t^3 + 16131t^2 + 29836t + 13131 > 0,
+\]
+while the $n$-qubit Pauli Haar average~\cite{Eriksson2026UnitaryMagic} satisfies $3 + \frac{24}{d^2(d^2-9)} < 4$ since $d^2(d^2-9) \ge 64 \cdot 55 > 24$.
+\end{proof}
+
+Complementing the $d \ge 7$ no-go barrier, we exhibit explicit closed-form Householder reflections that strictly beat the Haar average across the entire finite window $d \in \{2, 3, 4, 5\}$---and uncover a striking paradox on the Hesse SIC-POVM family in $d = 3$.
+
+\begin{theorem}[Finite Haar-Beating Window $d \in \{2,3,4,5\}$ and Hesse SIC Paradox]\label{thm:finite-window-hesse}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] \textbf{Explicit Haar-beating Householder reflections ($d \in \{2, 3, 4, 5\}$):}
+  \begin{itemize}
+    \item $d = 2$ (qubit): With $\ket{M_\star}$ the $+1$-eigenstate of $U_\star = (X+Y+Z)/\sqrt{3}$, $I_2 - 2\ket{M_\star}\bra{M_\star} = -U_\star$ achieves the exact global minimum $\|R\|_4^4 = \frac{11}{9} < \frac{9}{5}$ (Haar)~\cite{Eriksson2026UnitaryMagic}.
+    \item $d = 3$ (qutrit): With $\ket{T_3^+} = \frac{1}{\sqrt{3}}(1, \zeta_9, \zeta_9^2)^T$ ($\zeta_9 = e^{2\pi i/9}$), $U = I_3 - 2\ket{T_3^+}\bra{T_3^+}$ achieves exact
+    \begin{gather*}
+      \|R_U\|_4^4 = \frac{104}{81} \approx 1.283951 < \frac{32}{15} \approx 2.133333 \;\text{(Haar)}, \\
+      \|W_U\|_4^4 = \frac{185}{81}, \qquad
+      M_2(U) = \log_2\!\left(\frac{729}{185}\right) \approx 1.978394\;\text{bits}.
+    \end{gather*}
+    \item $d = 4$ ($2$ qubits, exact cancellation $1 - 4/d = 0$): With the \emph{unentangled product state} $\ket{M_\star}\otimes\ket{M_\star}$, the rank-$1$ reflection
+    \begin{equation}\label{eq:house-2q}
+      U_{H,4} \coloneqq I_4 - 2\ket{M_\star M_\star}\bra{M_\star M_\star} = \frac{1}{2}II - \frac{1}{2\sqrt{3}}(I\otimes S + S\otimes I) - \frac{1}{6} S \otimes S
+    \end{equation}
+    ($S = X+Y+Z$) has Pauli transfer entries $|R_{U_{H,4}}| \in \{0, \frac{1}{9}, \frac{\sqrt{3}}{9}, \frac{2}{9}, \frac{1}{3}, \frac{2\sqrt{3}}{9}, \frac{4}{9}\}$, diagonal entries $\frac{1}{3}$ ($6\times$) and $\frac{1}{9}$ ($9\times$), and achieves exact
+    \begin{gather*}
+      \|R_{U_{H,4}}\|_4^4 = \frac{151}{81} \approx 1.864198 < \frac{45}{14} \approx 3.214286 \;\text{(Haar)}, \\
+      \Xi_{16}(U_{H,4}) = \frac{29}{162}, \qquad
+      M_2(U_{H,4}) = \log_2\!\left(\frac{162}{29}\right) \approx 2.481869\;\text{bits}.
+    \end{gather*}
+    In particular, $U_{H,4}$ attains an unconditional superadditive magic surplus of $\log_2(50/29) \approx +0.785875$ bits over all product $2$-qubit gates $U_1 \otimes U_2$ (ceiling $\log_2(81/25)$~\cite{Eriksson2026UnitaryMagic}), despite reflecting across an unentangled product state.
+    \item $d = 5$ (ququint): With the cubic phase state $\ket{\psi_{x^3}} = \frac{1}{\sqrt{5}}\sum_{x=0}^4 \omega_5^{x^3}\ket{x}$, $U = I_5 - 2\ket{\psi_{x^3}}\bra{\psi_{x^3}}$ achieves exact
+    \[
+      \|R_U\|_4^4 = \frac{27032}{15625} = 1.730048 < \frac{352}{175} \approx 2.011429 \;\text{(Haar)}, \qquad
+      \|W_U\|_4^4 = \frac{42657}{15625}.
+    \]
+  \end{itemize}
+  \item[(b)] \textbf{Hesse SIC-POVM paradox ($d = 3$):} Along the $1$-parameter family of Weyl--Heisenberg SIC-POVM fiducials $\ket{\psi_\phi} = \frac{1}{\sqrt{2}}(0, 1, -e^{i\phi})^T$ ($\phi \in [0, \frac{2\pi}{3}]$), every state has identical maximum state magic $\Xi_3(\ket{\psi_\phi}) = \frac{1}{2}$ ($M_2 = 1$ bit). Yet their rank-$1$ phase gates obey the exact closed-form laws
+  \begin{align}
+    \|R_{I - 2\ket{\psi_\phi}\bra{\psi_\phi}}\|_4^4 &= \frac{16}{3} + \frac{16}{9}\cos(3\phi) + \frac{8}{9}\cos(6\phi) = \frac{16}{9}\left(\cos(3\phi) + \frac{1}{2}\right)^2 + 4 \;\in\; [4, 8], \label{eq:hesse-house} \\
+    \|R_{I + (\omega_3 - 1)\ket{\psi_\phi}\bra{\psi_\phi}}\|_4^4 &= \frac{19}{8} + \frac{3}{8}\cos(6\phi) \;\in\; \left[2, \frac{11}{4}\right]. \label{eq:hesse-ph120}
+  \end{align}
+  In particular, at the maximally-mana Strange state $\phi = 0$, the Householder reflection $I_3 - 2\ket{S}\bra{S}$ is a \emph{pure Clifford gate} ($\|R\|_4^4 = 8$, $M_2 = 0$, $\Mana_{\mathrm{avg}} = 0$), whereas at $\phi = \frac{\pi}{6}$ the $\frac{2\pi}{3}$-phase gate attains $\|R\|_4^4 = 2 < \frac{32}{15}$ (beating Haar), and at the Norrell state $\ket{N}$ (Clifford-equivalent to $\phi = \frac{\pi}{3}$), $I_3 - 2\ket{N}\bra{N}$ attains $\|R\|_4^4 = \frac{40}{9}$ and $9^{-1}\|W\|_1 = \frac{13}{9}$ (with $\max_u \sum_v |W_{uv}| = \frac{5}{3}$), while $I_3 + (\omega_3-1)\ket{S}\bra{S}$ attains $\|R\|_4^4 = \frac{11}{4}$ and $9^{-1}\|W\|_1 = \frac{7}{3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Each gate has entries in an exact cyclotomic field ($\Q(\zeta_9)$ for $d=3$, $\Q(\zeta_{12})$ with $\sqrt{3} = \zeta_{12}+\zeta_{12}^{-1}$ for $d=4$, and $\Q(\zeta_5)$ for $d=5$), allowing exact rational evaluation of all $(d^2-1)^2$ entries of $R_U$. For $U_{H,4}$, since $\ket{M_\star}\bra{M_\star} = \frac{1}{2}(I + \frac{1}{\sqrt{3}}S)$ with $S^2 = 3I$, formula~\eqref{eq:house-2q} holds identically, $U_{H,4}^2 = I_4$, and by Theorem~\ref{thm:rank1-collapse}(a), $R_{U_{H,4}}(P,P) = |\bra{M_\star M_\star}P\ket{M_\star M_\star}|^2$ equals $\frac{1}{3}$ on the $6$ weight-$1$ Paulis and $\frac{1}{9}$ on the $9$ weight-$2$ Paulis (diagonal fourth-power sum $6\cdot 3^{-4} + 9\cdot 9^{-4} = \frac{55}{729}$); exact summation over all $225$ entries yields $\|R_{U_{H,4}}\|_4^4 = \frac{151}{81}$, $\Xi_{16} = (1 + \frac{151}{81})/16 = \frac{29}{162}$, and surplus $\log_2(162/29) - \log_2(81/25) = \log_2(50/29)$. Notably, $30$ random BFGS restarts over $\C P^3$ confirm $U_{H,4}$ as the numerical global minimum among all $2$-qubit Householder reflections.
+
+(b) For $\ket{\psi_\phi} = \frac{1}{\sqrt{2}}(0, 1, -e^{i\phi})^T$, direct matrix evaluation of $U_\phi(\theta) = I_3 + \zeta\ket{\psi_\phi}\bra{\psi_\phi}$ gives
+\[
+  U_\phi(\theta) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 + \frac{\zeta}{2} & -\frac{\zeta}{2}e^{-i\phi} \\ 0 & -\frac{\zeta}{2}e^{i\phi} & 1 + \frac{\zeta}{2} \end{pmatrix}.
+\]
+At $\phi = 0$, $\zeta = -2$, $U_0(\pi) = \begin{pmatrix} 1&0&0\\0&0&1\\0&1&0\end{pmatrix} = \Pi$, which is literally the qutrit parity Clifford operator ($\Pi T_\alpha \Pi = T_{-\alpha}$), immediately explaining $\|R\|_4^4 = 8$ and $\Mana_{\mathrm{avg}} = 0$! For general $\phi$, evaluating the $64$ entries $R_{U_\phi(\theta)}(\alpha,\beta) = \frac{1}{3}\Tr(U_\phi(\theta) T_\alpha U_\phi(\theta)^\dagger T_\beta^\dagger)$ in exact trigonometric form and summing $|R|^4$ yields~\eqref{eq:hesse-house} (factored via $\cos(6\phi) = 2\cos^2(3\phi) - 1$ into $\frac{16}{9}(\cos 3\phi + \frac{1}{2})^2 + 4 \in [4,8]$) and~\eqref{eq:hesse-ph120} ($\frac{19}{8} + \frac{3}{8}\cos 6\phi \in [2, \frac{11}{4}]$). Exact cyclotomic evaluations at $\phi \in \{0, \frac{\pi}{6}, \frac{2\pi}{9}, \frac{\pi}{3}\}$ in $\Q(\zeta_{12})$ and $\Q(\zeta_9)$ confirm all extreme values ($8, \frac{40}{9}, 4, \frac{40}{9}$ and $\frac{11}{4}, 2, \frac{35}{16}, \frac{11}{4}$).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_unitary_duality_and_hesse_paradox.png}
+\caption{(a) Exact $\SU(3)$ unitary Hermite--H\"older corridor ($9^{-1}\|W_U\|_1$ vs.\ $\|R_U\|_4^4 = \|W_U\|_4^4 - 1$) showing $400$ Haar-random $\SU(3)$ gates, exact Strange/Norrell/Householder benchmarks, and the strict separation between the global $M_2$-maximizer ($1.2174, 2.6034$) and the global Mana-maximizer ($1.2730, 2.6752$). (b) The Hesse SIC-POVM paradox in $d=3$: despite constant maximum state magic $M_2(\ket{\psi_\phi}) \equiv 1$ bit, Householder gates sweep $\frac{16}{9}(\cos 3\phi+\frac{1}{2})^2+4 \in [4,8]$ (pure Clifford at Strange!) and $\frac{2\pi}{3}$-phase gates sweep $\frac{19}{8}+\frac{3}{8}\cos 6\phi \in [2, \frac{11}{4}]$.}
+\label{fig:unitary-hesse}
+\end{figure}
+
+\section{The Universal Clifford-Fidelity Quartic Parabola}
+
+For pure states, stabilizer fidelity bounds $M_2(\ket{\psi})$ via the Stabilizer-Fidelity Parabola~\cite{Eriksson2026GowersMagic}. Here we establish the exact unitary gate analogue bounding $\|R_U\|_4^4$ in terms of the \emph{Clifford gate fidelity}
+\begin{equation}
+  F_{\Cl}(U) \;\coloneqq\; \max_{C \in \Cl_d} \frac{\bigl|\Tr(C^\dagger U)\bigr|^2}{d^2} \;\in\; \left[\frac{1}{d^2},\; 1\right].
+\end{equation}
+
+\begin{theorem}[Universal Clifford-Fidelity Quartic Parabola]\label{thm:clifford-parabola}
+Let $d \ge 2$ be any dimension (Pauli or Weyl--Heisenberg basis) and set $N \coloneqq d^2 - 1$. For every unitary gate $U \in \U(d)$ with $F = F_{\Cl}(U)$ and $\bar{x} \coloneqq \frac{d^2 F - 1}{N} \in [0, 1]$,
+\begin{equation}\label{eq:clifford-parabola}
+  \|R_U\|_4^4 \;\ge\; \Phi_{\Cl}(d, F) \;\coloneqq\;
+  \begin{cases}
+    1, & F \le \dfrac{1 + \sqrt{N}}{d^2}, \\[10pt]
+    N\,\bar{x}^4 + \dfrac{N}{N - 1}(1 - \bar{x}^2)^2, & F \ge \dfrac{1 + \sqrt{N}}{d^2}.
+  \end{cases}
+\end{equation}
+Equivalently, for $F \ge \frac{1 + \sqrt{N}}{d^2}$, $\|R_U\|_4^4 \ge 1 + \frac{(N\bar{x}^2 - 1)^2}{N - 1}$, which strictly sharpens both the naive Choi-fidelity bound $d^2 F^4 - 1$ and the pure diagonal bound $N\bar{x}^4$, and is exact at every Clifford gate ($F = 1 \implies \Phi_{\Cl}(d, 1) = N$).
+\end{theorem}
+
+\begin{proof}
+Pick $C^\star \in \Cl_d$ attaining $F = F_{\Cl}(U)$ and set $V \coloneqq (C^\star)^\dagger U$. Because left-multiplication by a Clifford permutes and phases the rows of $R_U$, $\|R_V\|_4^4 = \|R_U\|_4^4$, while $\sum_{\alpha \neq 0} R_V(\alpha,\alpha) = |\Tr(V)|^2 - 1 = d^2 F - 1 = N\bar{x}$. For each row $\alpha \in V \setminus \{0\}$, let $u_\alpha \coloneqq |R_V(\alpha,\alpha)|^2 \in [0, 1]$. Because row $\alpha$ of $R_V$ has unit $\ell^2$-norm, $\sum_{\beta \neq \alpha} |R_V(\alpha,\beta)|^2 = 1 - u_\alpha$; applying Cauchy--Schwarz over the $N - 1$ off-diagonal entries of row $\alpha$ gives
+\[
+  \sum_{\beta \neq 0} |R_V(\alpha, \beta)|^4 \;\ge\; u_\alpha^2 + \frac{(1 - u_\alpha)^2}{N - 1} \;\eqqcolon\; h(u_\alpha).
+\]
+Completing the square yields the exact identity
+\begin{equation}\label{eq:parabola-sq}
+  h(u) - \frac{1}{N} \;=\; \frac{N}{N - 1}\left(u - \frac{1}{N}\right)^2,
+\end{equation}
+which shows immediately that $h$ is strictly convex on $[0, 1]$, attains its unique minimum $\frac{1}{N}$ at $u = \frac{1}{N}$, and is strictly increasing on $[\frac{1}{N}, 1]$. Summing over all $N$ rows and applying Jensen's inequality to $h$ yields $\|R_U\|_4^4 \ge N\,h(\bar{u})$, where $\bar{u} \coloneqq N^{-1}\sum_{\alpha \neq 0} u_\alpha$. By Cauchy--Schwarz, $\bar{u} \ge \bigl(N^{-1}\sum_{\alpha \neq 0} |R_V(\alpha,\alpha)|\bigr)^2 \ge \bar{x}^2$. When $F \ge \frac{1 + \sqrt{N}}{d^2}$, we have $\bar{x}^2 \ge \frac{1}{N}$, so monotonicity of $h$ on $[\frac{1}{N}, 1]$ gives $\|R_U\|_4^4 \ge N\,h(\bar{u}) \ge N\,h(\bar{x}^2) = 1 + \frac{(N\bar{x}^2 - 1)^2}{N - 1}$, proving~\eqref{eq:clifford-parabola}. (In the complementary range $F \le \frac{1+\sqrt{N}}{d^2}$, $N h(\bar{u}) \ge N\cdot\frac{1}{N} = 1$ holds unconditionally.) Finally, at $F = 1$, $\bar{x} = 1$ gives $\Phi_{\Cl}(d, 1) = N = \|R_C\|_4^4$.
+\end{proof}
+
+\begin{remark}[Symplectic Parseval refinement]
+By Symplectic Parseval Duality~\cite{Eriksson2026UnitaryMagic}, the average squared diagonal $\bar{u}$ equals $\frac{d^2\Pi_2(U) - 1}{N}$ where $\Pi_2(U) \coloneqq \sum_\beta p_U(\beta)^2$ and $p_U(\beta) = d^{-2}|\Tr(U W_\beta^\dagger)|^2$. Thus the proof of Theorem~\ref{thm:clifford-parabola} directly yields the sharper purity bound $\|R_U\|_4^4 \ge N\,h\bigl(\frac{d^2 \Pi_2(U) - 1}{N}\bigr)$ whenever $\Pi_2(U) \ge \frac{2}{d^2}$ (where $\bar{u} \ge \frac{1}{N}$ holds directly without invoking $\bar{u} \ge \bar{x}^2$).
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_householder_window_and_clifford_parabola.png}
+\caption{(a) Finite Haar-beating window $d \in \{2,3,4,5\}$ for Householder reflections (green stars: $\frac{11}{9}, \frac{104}{81}, \frac{151}{81}, \frac{27032}{15625}$) versus the unconditional rank-$1$ barrier $(d^2-1)(\frac{d-3}{d+1})^4$ forcing collapse above both odd-$d$ WH and $n$-qubit Pauli Haar averages for all $d \ge 7$. (b) The Universal Clifford-Fidelity Quartic Parabola $\Phi_{\Cl}(d, F)$ at $d=4$ ($2$ qubits) and $d=8$ ($3$ qubits), strictly sharpening $d^2 F^4 - 1$ and bounding $\mathrm{CS}$ and $\mathrm{CCZ}$.}
+\label{fig:householder-parabola}
+\end{figure}
+
+\section{Formal Lean~4.36.0 and Zero-Float Exact Verification}
+
+All algebraic, combinatorial, cyclotomic, and rational claims in this manuscript are backed by an independent five-layer verification suite:
+\begin{enumerate}
+  \item \textbf{Standalone zero-import Lean~4.36.0 (\texttt{lean/WignerRenyiHermiteHouseholder.lean}):} $32$ constructive theorems compiled with \texttt{-DwarningAsError=true} and audited via \texttt{\#print axioms}, confirming $0$ \texttt{sorryAx} and $0$ \texttt{Classical.choice}. Covered results include: the $O_4^2 = I_4$ Grover involution and $O_4 \leftrightarrow P_4$ linear bijection (\texttt{t01}--\texttt{t03}); mixed-state separation $\frac{17}{27} < \frac{11}{9}$ (\texttt{t04}--\texttt{t05}); the exact Hermite quartic polynomial identity~\eqref{eq:hermite-identity}, nonnegativity on $[0, M]$, and expectation collapse $\frac{aM+1}{a+M}$ (\texttt{t07}--\texttt{t09}); the closed-form identity $\frac{d+s}{s+1} = \frac{1+(d-1)s}{d}$, strict sharpening over $\sqrt{d}$ with squared gap $d^2(d-1)^2$, Diophantine prime uniqueness $p+1=k^2 \Rightarrow p=3$, and the complete Strange/Norrell classification at $d=3$ (\texttt{t10}--\texttt{t15}); the finite Haar-beating window $d \in \{2,3,4,5\}$, $2$-qubit superadditive surplus $\frac{50}{29}$, and unconditional $d \ge 7$ (odd) and $d \ge 8$ (Pauli) polynomial positivity barriers (\texttt{t16}--\texttt{t21}); the Hesse SIC perfect-square factorization and ranges (\texttt{t22}--\texttt{t24}); and the Clifford-Fidelity Quartic Parabola completed square, strict convexity, monotonicity above $\frac{1}{N}$, and double saturation (\texttt{t25}--\texttt{t32}).
+  \item \textbf{AST-audited zero-float exact-$\Q$ and cyclotomic verifier} (\texttt{verify\_\allowbreak wigner\_\allowbreak renyi\_\allowbreak householder.py}): $16/16$ passing checks (\texttt{C01}--\texttt{C16}) with $0$ \texttt{float}, $0$ \texttt{complex}, and $0$ \texttt{ast.Div} nodes in the AST, explicitly verifying $Q_4 = \frac{1}{3}V_{O_4}$ on all $81$ basis states of $(\C^3)^{\otimes 4}$, pure-state and unitary Wigner--Weyl $\ell^4$-duality in $\Q(\zeta_3), \Q(\zeta_5), \Q(\zeta_9)$, $U_{H,4}$ ($\frac{151}{81}$) in $\Q(\zeta_{12})$, cubic Householder ($\frac{27032}{15625}$) in $\Q(\zeta_5)$, the Hesse SIC paradox, and the H\"older--Hermite sandwich.
+  \item \textbf{Adversarial \texttt{pytest} suite (\texttt{tests/test\_adversarial.py}):} Independent floating-point and exact-arithmetic tests verifying random pure/mixed states and Haar unitaries across $d \in \{3,5,7,9\}$, continuous Hesse SIC sweeps, rank-$1$ diagonal laws across arbitrary $\theta$, and all decimal entries of Table~\ref{tab:mana-ceilings}.
+\end{enumerate}
+
+\section{Open Problems for the Research Community}
+
+\begin{openproblem}[Composite perfect-square saturation at $d = 15$]\label{op:d15-saturation}
+By Corollary~\ref{cor:prime-uniqueness}, $d = 15 = 4^2 - 1$ is the smallest odd dimension above $d = 3$ where the Diophantine obstruction $d + 1 = k^2$ vanishes ($k = 4$), giving Hermite--Zauner ceiling $\frac{57}{15} = 3.8$. Does there exist a Weyl--Heisenberg SIC-POVM fiducial in $\C^{15}$ whose Wigner function attains the two-valued distribution $\{1/15, 1/60\}$ with sign signature $(s_0; m_+, m_-)$ satisfying $m_+ - m_- = 4(15 - s_0)$ (i.e.\ $(-1; 144, 80)$ or $(+1; 140, 84)$), or is $d = 3$ the unique odd dimension overall?
+\end{openproblem}
+
+\begin{openproblem}[Exact global ceilings of $\min_{U\in\SU(3)}\|R_U\|_4^4$ and $\max_{U\in\SU(3)} \Mana_{\mathrm{avg}}(U)$]\label{op:su3-exact}
+Determine the exact algebraic values and closed-form unitary extremizers for the numerical $\SU(3)$ benchmarks $\|R_U\|_4^4 \approx 1.2173928906$ ($M_2 \approx 2.021061$ bits) and $9^{-1}\|W_U\|_1 \approx 2.6752202132$ ($\Mana_{\mathrm{avg}} \approx 1.419658$ bits), and prove unconditionally why $\min_{U \in \SU(d)} \|R_U\|_4^4$ remains bounded strictly above $1$ even as $d$ grows ($1.2174$ at $d=3$ vs.\ $1.2642$ at $d=5$).
+\end{openproblem}
+
+\begin{openproblem}[Sharp multi-point Mana ceilings for primes $p \ge 5$]\label{op:prime-mana-gap}
+Since Corollary~\ref{cor:prime-uniqueness} rules out two-point saturation for every prime $p \ge 5$, can incorporating the linear sign-sum constraint $\sum_u W_u = 1$ directly into a degree-$6$ or signed-moment certificate tighten $\frac{1+(p-1)\sqrt{p+1}}{p}$ (e.g.\ closing the gap between $2.113354$ and $\frac{1+4\sqrt{6}}{5} \approx 2.159592$ at $p = 5$)?
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
