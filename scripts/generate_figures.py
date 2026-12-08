@@ -163,7 +163,9 @@ def make_fig2_unitary_duality_and_hesse_paradox():
     ax1.scatter([1.217393], [2.603431], s=75, color="#dc2626", marker="*", zorder=6, label=r"$\min \|R_U\|_4^4$ ($1.2174, 2.6034$)")
     ax1.scatter([1.272971], [2.675220], s=60, color="#7c3aed", marker="^", zorder=6, label=r"$\max \mathrm{avg}\,\ell^1(W)$ ($1.2730, 2.6752$)")
     ax1.scatter([104.0 / 81.0], [2.536530], s=55, color="#d97706", marker="D", zorder=6, label=r"$\mathrm{House}(T_3|+\rangle)$ ($\frac{104}{81}, 2.5365$)")
-    ax1.scatter([11.0 / 4.0, 40.0 / 9.0, 8.0], [7.0 / 3.0, 13.0 / 9.0, 1.0], s=48, color="#059669", marker="s", zorder=6, label=r"Exact Strange/Norrell & Clifford")
+    ax1.scatter([11.0 / 4.0], [7.0 / 3.0], s=48, color="#059669", marker="s", zorder=6, label=r"$I_3+(\omega_3-1)|S\rangle\langle S|$ ($\frac{11}{4}, \frac{7}{3}$)")
+    ax1.scatter([40.0 / 9.0], [13.0 / 9.0], s=50, color="#0d9488", marker="P", zorder=6, label=r"$I_3-2|N\rangle\langle N|$ ($\frac{40}{9}, \frac{13}{9}$)")
+    ax1.scatter([8.0], [1.0], s=52, color="#047857", marker="X", zorder=6, label=r"Clifford $I_3-2|S\rangle\langle S|=\Pi$ ($8, 1$)")
 
     ax1.annotate(r"Strict Mana vs $M_2$" + "\nseparation", xy=(1.273, 2.675), xytext=(2.45, 2.74),
                  fontsize=7.9, color="#6d28d9", fontweight="bold",
@@ -173,7 +175,7 @@ def make_fig2_unitary_duality_and_hesse_paradox():
     ax1.set_xlabel(r"Transfer-matrix fourth power $\|R_U\|_4^4 = \|W_U\|_4^4 - 1$")
     ax1.set_ylabel(r"Average Wigner $\ell^1$-norm $\|W_U\|_1 / 9$")
     ax1.set_title(r"(a) $\mathrm{SU}(3)$ gate corridor & Mana–$M_2$ separation")
-    ax1.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.1)
+    ax1.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.4, handlelength=1.6, labelspacing=0.25)
 
     # Panel (b): Exact Hesse SIC 1-Parameter Paradox on d=3
     phis = np.linspace(0.0, 2.0 * math.pi / 3.0, 400)
